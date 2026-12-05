@@ -111,7 +111,7 @@ function viewSponsors() {
   </section>
   <div class="sec-h"><h2>Sponsors</h2></div>
   <div class="sponsors">${slots}
-    ${mail ? `<p class="muted">Want your company here? <a href="${esc(mail)}">Email ${esc(SITE.contactEmail)}</a></p>` : ""}
+    ${mail ? `<a class="sponsor add-co" href="${esc(mail)}"><span class="ini">+</span><b>Your company here</b><span>One sponsor slot is open. Reach people who care about privacy. Email ${esc(SITE.contactEmail)}</span><span class="btn">Add your company</span></a>` : ""}
   </div>
   <div class="sec-h"><h2>Other ways to help</h2></div>
   <ul class="help-list"><li>Share LOCALKIT with someone who still uploads private files to random websites.</li><li>Star your favourite tools so they're one click away.</li><li>Tell us which tool to build next.</li></ul>`;

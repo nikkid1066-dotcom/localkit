@@ -7,7 +7,7 @@ export const SITE = {
   // Optional extra ways to support or contact you. Leave empty to hide.
   githubSponsors: "", // GitHub username
   kofi: "", // Ko-fi username
-  contactEmail: "nikhildevarakonda1066@gmail.com", // "Add your company" / sponsor emails go here
+  contactEmail: "nikkid1066@gmail.com", // "Add your company" / sponsor emails go here
   x: "https://x.com/nikstarr123", // X (Twitter) profile, shown in the top bar and footer
   xAvatar: "icons/x-avatar.jpg", // your X profile picture, shown on the "DM me on X" card
   // Visitor counter (top left). Real visits from the free Abacus counter (abacus.jasoncameron.dev), plus offset.

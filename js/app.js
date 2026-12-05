@@ -6,6 +6,7 @@ import { SITE } from "./config.js";
 import { heroHTML, mountHero } from "./hero.js";
 import { suggestHTML, mountSuggest } from "./suggest.js";
 import { t, catName, applyStatic, LANG } from "./i18n.js";
+import { mountLangMenu } from "./langmenu.js";
 import { mountSettings, getSettings, onSettings } from "./settings.js";
 const T = t; // alias for places where `t` is a tool variable
 
@@ -267,6 +268,7 @@ document.addEventListener("keydown", (e) => {
 });
 applyStatic(TOOLS.length);
 mountSettings();
+mountLangMenu();
 window.addEventListener("hashchange", route);
 route();
 

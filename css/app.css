@@ -1128,7 +1128,8 @@ html:not([lang="en"]):not([lang="es"]):not([lang="fr"]) :is(h1, h2, h3, .hh h1, 
 :root[data-theme="light"] .themebtn .i-sun { transform: none; opacity: 1; }
 :root[data-theme="light"] .themebtn .i-moon { transform: rotate(90deg) scale(.4); opacity: 0; }
 @media (max-width: 680px) { .themebtn { width: 34px; height: 34px; } }
-:root[data-theme="light"] .bgfx::after { background: radial-gradient(120% 90% at 50% 20%, rgb(246 247 249 / .72), rgb(246 247 249 / .45) 70%); }
+:root[data-theme="light"] .bgfx { opacity: .55; }
+:root[data-theme="light"] .bgfx::after { background: radial-gradient(120% 90% at 50% 20%, rgb(246 247 249 / .4), rgb(246 247 249 / .1) 70%); }
 :root[data-theme="light"] .xcard-ic, :root[data-theme="light"] .xcard-go { background: #0e1320; color: #fff; }
 :root[data-theme="light"] .setpanel { background: rgb(15 20 30 / .25); }
 :root[data-theme="light"] .lang-menu, :root[data-theme="light"] .st-card { box-shadow: 0 24px 60px rgb(15 20 30 / .18); }

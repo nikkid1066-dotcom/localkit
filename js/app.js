@@ -276,12 +276,15 @@ route();
 if (!navigator.connection?.saveData) {
   import("./slats.js").then(({ mountSlats }) => {
     let bg = null;
+    const shade = (hex, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
     // keep the waves moving on browsing pages, freeze them while a tool is open (or Reduce motion is on)
     const sync = () => bg?.setPaused?.(location.hash.startsWith("#t-") || getSettings().calm);
     const apply = (o) => {
       if (o.style === "off") { if (bg) { bg(); bg = null; } return; }
-      if (!bg) bg = mountSlats($("#bgfx"), { preset: o.style, color: o.wave, glintColor: "#ffffff", background: [0, 0, 0, 0] });
-      else bg.set({ preset: o.style, color: o.wave });
+      // dark mode: white glints on black; light mode: deep glints of the same hue so the waves still read on white
+      const glint = o.theme === "light" ? shade(o.wave, 0.45) : "#ffffff";
+      if (!bg) bg = mountSlats($("#bgfx"), { preset: o.style, color: o.wave, glintColor: glint, background: [0, 0, 0, 0] });
+      else bg.set({ preset: o.style, color: o.wave, glintColor: glint });
       sync();
     };
     apply(getSettings());

@@ -1158,3 +1158,6 @@ html:not([lang="en"]):not([lang="es"]):not([lang="fr"]) :is(h1, h2, h3, .hh h1, 
 .seo-pre li a { color: inherit; font-weight: 600; }
 .seo-pre li span { display: block; color: var(--mute); font-size: 13px; }
 .seo-pre h2 { font-size: 18px; margin: 26px 0 0; }
+.sp-card.sp-add { grid-column: 1 / -1; }
+.sp-add-btn { padding: 6px 12px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 520px) { .sp-card.sp-add { grid-template-columns: 44px minmax(0, 1fr); } .sp-add-btn { grid-column: 1 / -1; justify-self: start; } }

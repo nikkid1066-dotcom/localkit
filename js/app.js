@@ -6,6 +6,7 @@ import { SITE } from "./config.js";
 import { heroHTML, mountHero } from "./hero.js";
 import { suggestHTML, mountSuggest } from "./suggest.js";
 import { t, catName, applyStatic, LANG } from "./i18n.js";
+import { mountSettings, getSettings, onSettings } from "./settings.js";
 const T = t; // alias for places where `t` is a tool variable
 
 for (const c of CATEGORIES) c.n = catName(c.id, c.n); // translated category names
@@ -265,18 +266,25 @@ document.addEventListener("keydown", (e) => {
   }
 });
 applyStatic(TOOLS.length);
+mountSettings();
 window.addEventListener("hashchange", route);
 route();
 
-// ---------- wave background (WebGL2; skipped if unsupported or when Save-Data is on) ----------
+// ---------- wave background (WebGL2; skipped if unsupported or when Save-Data is on). Colour/style come from Settings ----------
 if (!navigator.connection?.saveData) {
   import("./slats.js").then(({ mountSlats }) => {
-    const bg = mountSlats($("#bgfx"), { preset: "swell", color: "#A855F7", glintColor: "#ffffff", background: [0, 0, 0, 0] });
-    if (!bg) return;
-    // keep the waves moving on browsing pages, freeze them while a tool is open so it gets the full device
-    const sync = () => bg.setPaused(location.hash.startsWith("#t-"));
+    let bg = null;
+    // keep the waves moving on browsing pages, freeze them while a tool is open (or Reduce motion is on)
+    const sync = () => bg?.setPaused?.(location.hash.startsWith("#t-") || getSettings().calm);
+    const apply = (o) => {
+      if (o.style === "off") { if (bg) { bg(); bg = null; } return; }
+      if (!bg) bg = mountSlats($("#bgfx"), { preset: o.style, color: o.wave, glintColor: "#ffffff", background: [0, 0, 0, 0] });
+      else bg.set({ preset: o.style, color: o.wave });
+      sync();
+    };
+    apply(getSettings());
+    onSettings(apply);
     addEventListener("hashchange", sync);
-    sync();
   }).catch(() => {});
 }
 

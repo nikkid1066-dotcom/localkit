@@ -231,5 +231,6 @@ export function mountSlats(container, opts = {}) {
     canvas.remove();
   };
   stop.setPaused = (v) => { paused = !!v; start(); }; // freeze the swell (cursor can still stir it)
+  stop.set = (o = {}) => { Object.assign(s, PRESETS[o.preset] || {}, o); start(); }; // live colour / style change from Settings
   return stop;
 }

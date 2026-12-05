@@ -1,7 +1,7 @@
 // Runs before the page paints: applies the saved Settings (accent colour, motion, text size) so there is no flash.
 // Kept tiny and dependency-free; js/settings.js calls window.lkApplyTheme() again when something changes.
 (function () {
-  var DEF = { wave: "#A855F7", accent: "#4d7cff", style: "swell", calm: false, size: 100 };
+  var DEF = { theme: "dark", wave: "#A855F7", accent: "#4d7cff", style: "swell", calm: false, size: 100 };
   function read() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem("lk:settings")) || {}; } catch (e) {}
@@ -26,6 +26,10 @@
     st.setProperty("--wave", hex(o.wave) || DEF.wave);
     st.setProperty("--ui-zoom", String((+o.size || 100) / 100));
     r.classList.toggle("calm", !!o.calm);
+    var light = o.theme === "light";
+    r.setAttribute("data-theme", light ? "light" : "dark");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", light ? "#f6f7f9" : "#000000");
     return o;
   }
   window.lkThemeDefaults = DEF;

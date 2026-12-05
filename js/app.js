@@ -9,6 +9,7 @@ import { suggestHTML, mountSuggest } from "./suggest.js";
 import { t, catName, applyStatic, LANG } from "./i18n.js";
 import { mountLangMenu } from "./langmenu.js";
 import { mountSettings, getSettings, onSettings } from "./settings.js";
+import { mountShaderCard } from "./shadercard.js";
 const T = t; // alias for places where `t` is a tool variable
 
 for (const c of CATEGORIES) c.n = catName(c.id, c.n); // translated category names
@@ -114,7 +115,7 @@ function viewSponsors() {
   </section>
   <div class="sec-h"><h2>Sponsors</h2></div>
   <div class="sponsors">${slots}
-    ${mail ? `<a class="sponsor add-co" href="${esc(mail)}"><span class="ini">+</span><b>Your company here</b><span>One sponsor slot is open. Reach people who care about privacy. Email ${esc(SITE.contactEmail)}</span><span class="btn">Add your company</span></a>` : ""}
+    ${mail ? `<a class="sponsor add-co" href="${esc(mail)}"><span class="ini">+</span><b>Your company here</b><span>One sponsor slot is open. Reach people who care about privacy. Email ${esc(SITE.contactEmail)}</span><span class="btn shc-btn">Add your company</span></a>` : ""}
   </div>
   <div class="sec-h"><h2>Other ways to help</h2></div>
   <ul class="help-list"><li>Share LOCALKIT with someone who still uploads private files to random websites.</li><li>Star your favourite tools so they're one click away.</li><li>Tell us which tool to build next.</li></ul>`;
@@ -212,6 +213,13 @@ function route() {
     active = "sponsors";
     title = "Sponsors · LOCALKIT";
     main.innerHTML = viewSponsors();
+    const card = main.querySelector(".add-co");
+    if (card) {
+      const o = getSettings();
+      const fx = mountShaderCard(card, { color: o.wave, calm: o.calm, light: o.theme === "light" });
+      const off = onSettings((n) => fx.set({ color: n.wave, calm: n.calm, light: n.theme === "light" }));
+      cleanup = () => { off(); fx(); };
+    }
   } else if (h === "favorites") {
     active = "favorites";
     main.innerHTML = viewList(t("favorites"), [...favs].map((id) => byId.get(id)).filter(Boolean), t("favSub"), t("favEmpty") || "Star a tool with ☆ to keep it here.");

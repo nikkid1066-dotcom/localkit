@@ -33,7 +33,7 @@ export function heroHTML({ total, cats, chips, actions = "" }) {
 export function mountHero(root, { search, colors }) {
   const el = root.querySelector(".hh");
   if (!el) return () => {};
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("calm");
   const stops = [];
 
   // count-up stats

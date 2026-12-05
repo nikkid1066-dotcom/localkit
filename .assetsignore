@@ -1,0 +1,11 @@
+# Files that stay in the repo but are not served on localkit.space
+.git
+.github
+node_modules
+scripts
+package.json
+package-lock.json
+README.md
+wrangler.jsonc
+.assetsignore
+.gitignore

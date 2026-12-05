@@ -1,0 +1,12 @@
+{
+  "name": "localkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first browser tool suite. Static files, no build step required to run.",
+  "scripts": {
+    "build": "python3 scripts/build-registry.py && node scripts/build-impl.mjs",
+    "serve": "python3 -m http.server 8080",
+    "test": "python3 scripts/test-tools.py"
+  }
+}

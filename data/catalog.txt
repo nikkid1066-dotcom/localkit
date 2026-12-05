@@ -1,0 +1,724 @@
+=== pdf ===
+PDF Studio - Organize, annotate, sign, and watermark all in one workspace
+PDF Editor - Add text, images, and signatures; fill forms; organize pages; and redact PDFs
+Merge PDF - Combine multiple PDFs in any order
+Merge Front & Back Scans - Interleave two PDFs (front 1, back 1, front 2…)
+Split PDF - Split by ranges, every page, or every N pages
+Extract Pages - Pick specific pages and save them as a new PDF
+Extract Odd or Even Pages - Split out odd or even pages (e.g., for duplex scans)
+Delete Pages - Remove unwanted pages
+Remove Pages by Range - Drop page ranges like 2-4, 9
+Reorder Pages - Drag pages into a new order
+Rotate Pages - Turn individual pages or all of them
+Duplicate Pages - Copy pages within a document
+Reverse Pages - Flip the page order
+Page Organizer - Visual page grid for any document
+PDF Annotator - Highlight, underline, draw, and comment
+Sign PDF - Draw or type a signature and place it
+Flatten PDF Form - Turn filled-in form fields into fixed page content
+Images to PDF - Combine images into a single PDF
+Text to PDF - Turn plain text into a clean, paginated PDF
+Markdown to PDF - Print Markdown as a styled PDF (any language)
+Word to PDF - Convert Word documents (DOCX) to PDF with selectable text
+PowerPoint to PDF - Convert PowerPoint slides (PPTX) to a PDF, one slide per page
+HTML to PDF - Print sanitized HTML as a PDF via your browser
+PDF to Images - Render pages to PNG or JPEG at any DPI
+PDF to JPG - Render pages as JPEG images
+PDF to PNG - Render pages as lossless PNG images
+PDF to WebP - Render pages as WebP images (where supported)
+PDF to Text - Extract the text layer from every page
+PDF to HTML - Convert the text layer into simple semantic HTML
+Extract PDF Images - Save images embedded inside a PDF
+PDF Attachment Extractor - List and save files embedded inside a PDF
+PDF Screenshot - Capture a region of a page as a crisp PNG
+Compress PDF - Reduce PDF file size locally
+Add Watermark - Stamp text diagonally across pages
+Add Page Numbers - Number pages with custom format and position
+PDF Header & Footer - Add file names, dates, and page numbers to top and bottom
+Add Date to PDF - Stamp today's (or any) date on every page
+Bates Numbering - Sequential legal numbering (e.g., ACME-000001)
+N-Up PDF (Pages Per Sheet) - Put 2, 4, 6, 9, or 16 pages on each sheet to save paper
+PDF Booklet Maker - Impose pages for printing and folding into a booklet
+Crop PDF - Trim page margins with automatic white-space detection
+Resize PDF Pages - Scale pages to A4, Letter, A3, A5, or Legal
+Add Margins to PDF - Add white space around pages for binding or notes
+Protect PDF - Encrypt a PDF with a password (AES-256)
+Unlock PDF - Remove a PDF's password or printing/copying restrictions
+Change PDF Password - Replace the password or permissions of a protected PDF
+Restrict PDF Permissions - Block copying, editing, or printing without an open password
+Redact PDF (Secure) - Black out text so it's truly removed, search or draw, then flatten
+Remove PDF Metadata - Strip author, software, and XMP metadata
+PDF Viewer - Fast, private PDF reading with zoom and search
+PDF Presentation Mode - Full-screen slides with keyboard navigation
+Compare PDFs - Side-by-side, overlay, blink, and difference views with change scores
+PDF Metadata - View and edit title, author, and document info
+PDF Size Analyzer - See what makes a PDF large (images, fonts, pages)
+PDF Word Counter - Words, characters, reading time, and per-page counts
+PDF Page Counter - Total page count plus paper sizes and orientation
+PDF Page Size & Orientation - Exact size, paper name, rotation, and boxes for every page
+PDF Structure Inspector - Inspect version, pages, fonts, attachments, color spaces, and annotations
+PDF Version Checker - Check PDF version, encryption, tagging, and fast web view
+PDF Font Inspector - See which fonts are used, embedded, or substituted
+PDF Color Space Inspector - Inspect image color spaces (RGB, CMYK, gray) and annotation types
+=== data ===
+CSV Studio - Explore, profile, clean, chart and export tabular data
+JSON Studio - Format, validate, explore and convert JSON
+CSV Analyzer - Column types, statistics, distributions and outliers
+CSV Cleaner - Trim, dedupe, rename, split and convert columns
+CSV Charts - Bar, line, histogram, scatter and pie charts
+Duplicate Row Finder - Count and remove exact duplicate rows
+Missing Value Analyzer - Find empty cells per column at a glance
+Column Splitter - Split one column into several by a delimiter
+Column Merger - Join columns into one with a separator
+Sort & Filter Data - Sort by any column and filter rows instantly
+CSV to JSON - Turn CSV rows into a JSON array of objects
+JSON to CSV - Flatten JSON arrays into a spreadsheet
+JSON Formatter - Beautify or minify JSON with your indentation
+JSON Validator - Find syntax errors with exact line and column
+JSON Viewer - Collapsible tree view for large documents
+JSON Schema Generator - Infer a JSON Schema from sample data
+JSON Diff - Compare two JSON documents, key order ignored
+TSV to CSV - Tab-separated to comma-separated, with correct quoting
+CSV to TSV - Comma-separated to tab-separated
+CSV Delimiter Converter - Switch between comma, semicolon, tab and pipe
+CSV Validator - Find ragged rows, duplicate headers and parse errors
+CSV Formatter - Normalize quoting, trim cells and fix line endings
+Statistics Calculator - Mean, median, mode, standard deviation, percentiles and outliers
+Standard Deviation Calculator - Sample and population standard deviation and variance
+Percentile Calculator - Quartiles, IQR and P10–P99
+YAML ⇄ JSON - Convert between YAML and JSON both ways
+JSON Minifier - Remove whitespace and see the size saved
+JSON Sort Keys - Alphabetize keys at every level
+JSON Flatten - Nested objects to dot-path keys
+JSON Unflatten - Dot-path keys back to nested JSON
+JSON Escape - Turn text into a JSON string literal
+JSON Unescape - Turn a JSON string literal back into text
+JSONPath Tester - Query JSON with $.store.book[*].title and filters
+JSON to TypeScript - Generate interfaces from a JSON sample
+CSV to SQL Insert - INSERT statements (and CREATE TABLE) from CSV
+JSON to SQL Insert - INSERT statements from an array of JSON objects
+Mock Data Generator - Synthetic users, orders and more, JSON, CSV, SQL or TypeScript
+Mock CSV Generator - Synthetic CSV datasets from a schema
+=== image ===
+Photo Editor - Crop, adjust, filter, annotate and layer photos
+Screenshot Studio - Frame screenshots with backgrounds, shadows and annotations
+Image Compressor - Make images smaller with a live quality preview
+Image Converter - Convert between PNG, JPEG, WebP and AVIF
+Image Resizer - Resize by pixels or percentage with aspect lock
+Image Cropper - Crop to any aspect ratio, then export
+Image Rotator - Rotate, flip and straighten images
+Image Metadata - Inspect EXIF, camera, GPS and dimensions
+Remove Metadata - Strip EXIF and GPS data without re-encoding
+Image Optimizer - One-click WebP optimization for the web
+Batch Resize - Resize dozens of images at once
+Batch Converter - Convert many images to one format
+Batch Compressor - Compress a whole folder of images
+Blur & Redact - Hide faces, names and numbers before sharing
+Pixelate - Pixelate selected areas of an image
+Image Splitter - Cut an image into a grid of tiles
+Image Combiner - Join images side by side or stacked
+Contact Sheet - Lay out many images in a captioned grid
+Color Extractor - Pull the dominant colors out of an image
+Palette from Image - Turn a photo into a CSS-ready palette
+Image Dimensions - Width, height, aspect ratio and megapixels
+Image Compare - Compare two images with a slider or difference view
+Image Watermark - Stamp text across one or many images
+Image Filters - Apply film looks like Noir, Warm and Matte
+Image Effects - 21 effects: duotone, halftone, sketch, emboss, edges, posterize and more
+Grayscale Image - Convert a photo to black and white
+Sepia Filter - Warm vintage brown tones
+Invert Colors - Negative of an image
+Duotone Effect - Map shadows and highlights to two colors
+Posterize Image - Reduce to a few color levels
+Black & White Threshold - Pure black and white, adjustable cutoff
+Emboss Effect - Raised relief look
+Edge Detection - Sobel edges: outlines of an image
+Photo to Pencil Sketch - Turn a photo into a pencil drawing
+Halftone Generator - Comic-style dot screens
+Pixelate Image - Blocky pixel-art look for the whole image
+Colorize Image - Tint a whole image with one color
+Vignette - Darken the edges to focus attention
+Film Grain - Add analog grain and noise
+Blur Image - Blur a whole image (for backgrounds)
+Sharpen Image - Crisper detail
+Gamma Correction - Brighten or darken midtones
+Hue Shift - Rotate every color around the color wheel
+Solarize - Partially inverted, surreal tones
+Color Blindness Check (Image) - Preview a screenshot or chart under four types of color blindness
+Image Viewer - Zoom, pan and flip through images with the keyboard
+Rotate, Flip & Crop (Batch) - Rotate, flip, crop to a ratio and frame, one image or hundreds
+Image Flipper - Mirror an image horizontally or vertically
+Batch Rotate - Rotate or flip many images at once
+Batch Crop to Ratio - Crop many images to 1:1, 4:5, 16:9 and more
+Add Border & Frame - Borders, padding, shadows and a background around photos
+Rounded Corners - Round the corners of any image (transparent PNG)
+Circle Crop - Crop to a circle, for avatars and profile photos
+Stitch Screenshots (Vertical) - Combine screenshots into one long image
+Stitch Images (Side by Side) - Join images left to right
+Browser Mockup - Put a screenshot in a browser window
+macOS Window Frame - Screenshot in a macOS window with traffic lights
+Windows Window Frame - Screenshot in a Windows-style title bar
+Phone Mockup - Screenshot inside a modern phone frame
+Laptop Mockup - Screenshot on a laptop screen
+JPG to PNG - Convert JPG images to PNG, one or many
+PNG to JPG - Convert PNG images to JPG, one or many
+JPG to WebP - Convert JPG images to WebP, one or many
+PNG to WebP - Convert PNG images to WebP, one or many
+WebP to JPG - Convert WebP images to JPG, one or many
+WebP to PNG - Convert WebP images to PNG, one or many
+AVIF to JPG - Convert AVIF images to JPG, one or many
+AVIF to PNG - Convert AVIF images to PNG, one or many
+BMP to PNG - Convert BMP images to PNG, one or many
+GIF to PNG - Convert GIF images to PNG, one or many
+GIF Maker - Animated GIFs from a sequence of images
+Favicon Generator - favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter
+Letter / Emoji Favicon - A favicon from a letter, initials or an emoji
+Image to ICO - Convert PNG, JPG or SVG to a multi-size .ico file
+App Icon Generator - Every iOS and Android launcher icon size from one image
+Remove Solid Background - Make plain or white backgrounds transparent, logos, products, signatures
+Remove White Background - Turn white pixels transparent, including inside letters
+Signature Extractor - Lift a handwritten signature off paper as a transparent PNG
+Green Screen Remover - Chroma-key green or blue backgrounds with spill suppression
+Meme Generator - Classic top and bottom text on any image
+Add Caption to Image - A clean caption bar above or below an image
+Add Text to Image - Place text with outline, font and position on a photo
+Image to ASCII Art - Text art from an image, plain, Unicode blocks or coloured HTML
+Sprite Sheet Generator - Pack icons or frames into one PNG with CSS and JSON
+Placeholder Image Generator - Dummy images of any size as PNG, JPG, WebP or SVG
+Image to Base64 - Encode an image as a Base64 data URI for HTML or CSS
+Batch Image Processor - Resize, convert and compress many images to a ZIP
+Images to PDF - Combine images into a single PDF
+PDF to Images - Render pages to PNG or JPEG at any DPI
+Extract PDF Images - Save the images embedded inside a PDF
+SVG to PNG - Rasterize SVG at any size
+Color Blindness Simulator - See images and palettes as people with color vision deficiencies do
+Background Generator - Wallpapers: mesh, gradients, noise and patterns at any size
+Mesh Gradient Generator - Soft, blended multi-color gradients
+Pattern Generator - Dots, grids, stripes, waves, checks and geometric patterns
+Noise Texture Generator - Grainy textures as PNG
+CSS Pattern Generator - Patterns you can copy as pure CSS backgrounds
+GIF Frame Extractor - Split an animated GIF into individual frames
+Webcam Photo - Take photos with your camera, with a countdown
+=== developer ===
+Regex Tester - Live matching, capture groups and replace
+Regex Patterns - Ready-made patterns for emails, URLs, dates and more
+Diff Checker - Compare text, JSON or code side by side
+JWT Decoder - Decode header and claims, verify HMAC signatures
+Base64 Encoder - Encode text or files as Base64 and data URLs
+Base64 Decoder - Decode Base64 back to text or a file
+URL Encoder - Percent-encode text and parse query strings
+URL Decoder - Decode percent-encoded URLs and parameters
+HTML Encoder - Escape text as HTML entities
+HTML Decoder - Turn &amp; and &#39; back into characters
+Hash Generator - SHA-1, SHA-256, SHA-384, SHA-512 and HMAC
+UUID Generator - Generate UUID v4 and time-ordered v7 IDs
+Nano ID Generator - Short, URL-safe random IDs with custom alphabets
+Timestamp Converter - Unix time, ISO 8601 and time zones
+SQL Formatter - Format and highlight SQL for many dialects
+SQL Minifier - Collapse SQL onto a single line
+YAML Formatter - Validate and format YAML, convert to JSON
+YAML ⇄ JSON - Convert between YAML and JSON both ways
+XML Formatter - Pretty-print, minify and validate XML
+XML Validator - Check that XML is well-formed
+Cron Expression Helper - Explain cron schedules and preview next runs
+HTTP Status Codes - Every status code with meaning and usage
+MIME Type Lookup - Find the MIME type for an extension, or the reverse
+User-Agent Inspector - Parse browser, engine, OS and device from a UA string
+Browser Info - Screen, features and capabilities of this browser
+Keyboard Inspector - See key, code and modifiers for any keypress, plus app shortcuts
+Hex Encoder - Text to hexadecimal UTF-8 bytes
+Hex Decoder - Hexadecimal bytes back to text
+Text ⇄ Binary - Text to 8-bit binary and back
+Text ⇄ ASCII Codes - Characters to decimal byte values and back
+Text ⇄ Octal - Characters to octal byte values and back
+Unicode Escape Converter - Text ⇄ \u escapes, code points and back
+Text ⇄ Unicode Code Points - U+0041 notation for every character
+Base32 Encode / Decode - RFC 4648 Base32 (used by TOTP secrets)
+ROT13 - The classic letter-rotation cipher
+Morse Code Translator - Text ⇄ Morse code
+Unicode Character Inspector - Code point, UTF-8/16 bytes and type of every character
+JSON Minifier - Remove whitespace and see the size saved
+JSON Sort Keys - Alphabetize keys at every level
+JSON Flatten - Nested objects to dot-path keys
+JSON Unflatten - Dot-path keys back to nested JSON
+JSON Escape - Turn text into a JSON string literal
+JSON Unescape - Turn a JSON string literal back into text
+JSONPath Tester - Query JSON with $.store.book[*].title and filters
+JSON to TypeScript - Generate interfaces from a JSON sample
+URL Parser - Break a URL into protocol, host, path, query and fragment
+URL Cleaner - Strip utm_, fbclid, gclid and other tracking from links
+UTM Cleaner - Remove UTM campaign parameters from a link
+Query String Builder - Build properly encoded ?key=value strings
+Query String Parser - See every parameter in a URL, decoded
+UTM Link Builder - Campaign URLs with utm_source, medium and campaign
+HTTP Client - Send GET, POST, PUT, PATCH and DELETE requests from your browser
+cURL Converter - Turn a cURL command into fetch, Axios, Python, Go or PHP
+cURL Generator - Build a cURL command from a request form
+fetch() Code Generator - JavaScript fetch code for any request
+Axios Code Generator - Axios request code for any request
+HTTPie Command Generator - HTTPie commands for any request
+HTTP Headers Reference - What every common request and response header does
+Git Command Reference - Everyday git commands, with undo recipes
+ASCII Table - All 128 ASCII characters with decimal, hex, octal and binary
+gitignore Generator - Combine templates for Node, Python, Go, Rust, Next.js, IDEs and OSes
+Conventional Commit Builder - Well-formed commit messages with type, scope and breaking changes
+Git Branch Name Generator - Clean branch names from a ticket and description
+Semver Calculator - Parse, compare and bump versions; check npm ranges
+Semver Parser - Major, minor, patch, pre-release and build parts
+GitHub URL Parser - Owner, repo, branch and path, plus raw, clone and ZIP links
+CSV to SQL Insert - INSERT statements (and CREATE TABLE) from CSV
+JSON to SQL Insert - INSERT statements from an array of JSON objects
+SQL Insert Generator - Batch INSERTs for PostgreSQL, MySQL, SQLite and SQL Server
+SQL IN Clause Generator - Turn a list of values into IN (…)
+Mock Data Generator - Synthetic users, orders and more, JSON, CSV, SQL or TypeScript
+Mock JSON Generator - Synthetic JSON records from a schema
+Mock CSV Generator - Synthetic CSV datasets from a schema
+HTML Formatter - Beautify HTML with consistent indentation
+HTML Minifier - Remove whitespace and comments from HTML
+CSS Formatter - Beautify CSS rules and media queries
+CSS Minifier - Smaller CSS with strings and comments handled safely
+HTML / CSS / JS Playground - Write code and see it run in a locked-down sandbox
+CSS Playground - Try CSS against live HTML
+JavaScript Playground - Run JavaScript with a console, no network access
+Regex Escape - Escape special characters so text matches literally
+Regex Splitter - Split text on a regular expression
+Regex Match Extractor - Pull every match or capture group into a list
+JWT Generator / Signer - Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA
+Subnet / CIDR Calculator - Network, broadcast, host range and mask for any IPv4 CIDR
+Subnet Splitter - Divide a network into equal smaller subnets
+IP Range to CIDR - The smallest set of CIDR blocks covering a range
+IPv6 Calculator - Compress, expand and analyse IPv6 addresses and prefixes
+IP Address Converter - IPv4 as integer, hex, binary and IPv4-mapped IPv6
+chmod Calculator - Unix permissions: checkboxes, octal, symbolic and umask
+Code to Image - Beautiful highlighted code screenshots for slides and posts
+Favicon Generator - favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter
+App Icon Generator - Every iOS and Android launcher icon size from one image
+Sprite Sheet Generator - Pack icons or frames into one PNG with CSS and JSON
+Placeholder Image Generator - Dummy images of any size as PNG, JPG, WebP or SVG
+Image to Base64 - Encode an image as a Base64 data URI for HTML or CSS
+HTML to PDF - Print sanitized HTML as a PDF via your browser
+JSON Studio - Format, validate, explore and convert JSON
+JSON Formatter - Beautify or minify JSON with your indentation
+JSON Validator - Find syntax errors with exact line and column
+JSON Viewer - Collapsible tree view for large documents
+JSON Schema Generator - Infer a JSON Schema from sample data
+JSON Diff - Compare two JSON documents, key order ignored
+Unix Timestamp - Current epoch time and conversions
+camelCase - Convert text to camelCase
+PascalCase - Convert text to PascalCase
+snake_case - Convert text to snake_case
+kebab-case - Convert text to kebab-case
+Slug Generator - Turn titles into clean URL slugs
+Whitespace Visualizer - Reveal tabs, NBSPs and invisible characters
+CONSTANT_CASE - Convert text to CONSTANT_CASE
+dot.case - Convert text to dot.case
+path/case - Convert text to path/case
+lowercase - Convert text to lowercase
+UPPERCASE - Convert text to UPPERCASE
+Title Case - Convert text to Title Case
+Sentence case - Convert text to Sentence case
+Color Picker - Pick and convert HEX, RGB, HSL, HSV and OKLCH
+Contrast Checker - WCAG 2 contrast ratio for text and UI
+CSS clamp() Generator - Fluid font sizes and spacing between two viewport widths
+Hex Viewer - Raw bytes of any file in hex and ASCII, with search and an inspector
+px ⇄ rem / em Converter - Pixels to rem and em (and back) for any root size
+Viewport Unit Calculator - vw, vh, vmin and vmax to pixels
+8px Grid Calculator - Snap sizes to an 8-point (or any) grid
+Golden Ratio Calculator - Split a size by φ and build a golden type scale
+Number Base Converter - Binary, octal, decimal, hex and any base 2–36, any size
+Random String Generator - Random strings from any character set
+Secret Key Generator - 256-bit keys as hex, Base64 or Base64URL
+File Hash / Checksum - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
+2FA Code Generator (TOTP) - Live authenticator codes from a secret or otpauth:// link, plus setup QR codes
+Key Pair Generator - Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
+SSH Key Generator - id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
+RSA Key Generator - 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)
+Open Graph Image (1200×630) - Link-preview images for websites and blogs
+=== everyday ===
+Unix Timestamp - Current epoch time and conversions
+Aspect Ratio Calculator - Calculate and scale dimensions by ratio
+Unit Converter - Length, mass, temperature, data, speed and more
+Length Converter - Convert length units instantly
+Weight Converter - Convert weight units instantly
+Temperature Converter - Convert temperature units instantly
+Speed Converter - Convert speed units instantly
+Area Converter - Convert area units instantly
+Volume Converter - Convert volume units instantly
+Bytes Converter - Convert bytes units instantly
+Percentage Calculator - Percent of, what percent, change and difference
+Percentage Change - Increase or decrease between two values
+Ratio Calculator - Simplify ratios and solve a : b = c : x
+Compound Interest - Growth with contributions, year by year
+CAGR Calculator - Compound annual growth rate between two values
+Loan Calculator - Monthly payment, total interest and amortization
+EMI Calculator - Equated monthly installment for any loan
+Discount Calculator - Sale price, savings and stacked discounts
+Tip Calculator - Tip and split the bill
+Time Calculator - Add and subtract hours, minutes and seconds
+Date Difference - Days, weeks and business days between dates
+Time Zone Converter - Compare a moment across time zones
+DPI & Print Size - Pixels, inches and DPI for printing
+Resolution Calculator - Megapixels, aspect ratio and pixel density
+Scientific Calculator - Trigonometry, logs, powers, factorials and history
+Simple Interest - Interest on a principal without compounding
+SIP Calculator - Future value of a monthly investment plan
+Inflation Calculator - Future cost and purchasing power over time
+Savings Goal Calculator - How long until you reach a savings target
+Rule of 72 - Years for an investment to double
+Unit Price Comparison - Which pack is better value per gram, ml or piece
+VAT / GST / Sales Tax - Add or remove tax from a price
+Average Calculator - Mean, sum and count of a list of numbers
+Weighted Average - Average where each value has a weight
+Prime Number Checker - Is it prime? Prime factorization and the next prime
+GCD & LCM Calculator - Greatest common divisor and least common multiple
+Factorial Calculator - Exact n! for large numbers
+Exponent & Root Calculator - Powers and nth roots
+Logarithm Calculator - log in any base, ln and log₂
+Modulo Calculator - Modulo vs. remainder, and the integer quotient
+Quadratic Equation Solver - Real and complex roots of ax² + bx + c
+Fraction Calculator - Add, subtract, multiply and divide fractions
+Split Bill Calculator - Split a bill and tip between people
+Proportion Calculator - Solve a : b = c : x and simplify ratios
+Mortgage Calculator - Monthly payment, total interest and amortization
+World Clock - Current time across cities and time zones
+QR Code Generator - Links, text, Wi-Fi, contacts and more, PNG or SVG
+Wi-Fi QR Code - Let guests join your Wi-Fi by scanning
+Contact QR Code (vCard) - A scannable business card
+QR Code Scanner - Read QR codes from images, screenshots or your camera
+Barcode Generator - Code 128, EAN-13, UPC-A, EAN-8 and Code 39
+EAN-13 Barcode - Retail product barcodes with automatic check digit
+UPC-A Barcode - US/Canada retail barcodes
+Week Number - ISO week number, day of year and week date ranges
+ISO 8601 Formatter - A date in ISO 8601, RFC 2822, Unix and more
+Relative Time - "3 days ago" or "in 2 hours" for any date
+Countdown - Live countdown to (or time since) any date
+Duration Calculator - Add durations like 1h 30m + 2:20:00, convert to ISO 8601
+Working Days Calculator - Business days between dates, skipping weekends and holidays
+Add / Subtract Days - The date N days before or after another
+Random Number Generator - Secure random numbers in any range, unique or sorted
+Random Color Generator - Random colors with HEX, RGB and HSL
+Random Name Generator - Made-up names and usernames for testing
+Random Picker - Pick winners or shuffle a list fairly
+Dice Roller & Coin Flip - Roll any dice (d4–d100) or flip a coin
+Number Base Converter - Binary, octal, decimal, hex and any base 2–36, any size
+Roman Numeral Converter - Numbers to Roman numerals and back (1–3999)
+Number to Words - Write any number out in English words
+Amount in Words (Cheque Writer) - Money amounts written out for cheques and invoices
+Stopwatch - Precise stopwatch with lap times
+Countdown Timer - Minutes-and-seconds timer with an alarm
+Pomodoro Timer - Focus and break rounds (25/5/15) with sound
+BMI Calculator - Body mass index and the healthy weight range for your height
+Calorie Calculator (TDEE) - Daily calories to maintain, lose or gain weight
+Age Calculator - Exact age in years, months and days, and the next birthday
+Fuel Cost Calculator - Trip fuel cost from distance, economy and price
+Electricity Cost Calculator - Running cost of a device per day, month and year
+Running Pace Calculator - Pace, speed and race-time predictions
+Statistics Calculator - Mean, median, mode, standard deviation, percentiles and outliers
+Timestamp Converter - Unix time, ISO 8601 and time zones
+px ⇄ rem / em Converter - Pixels to rem and em (and back) for any root size
+Viewport Unit Calculator - vw, vh, vmin and vmax to pixels
+8px Grid Calculator - Snap sizes to an 8-point (or any) grid
+Golden Ratio Calculator - Split a size by φ and build a golden type scale
+Tone Generator - Sine, square, saw and triangle tones at any frequency
+White / Pink / Brown Noise - Noise for focus, sleep or acoustic testing
+Metronome - Accurate clicks with accents, 30–260 BPM
+Hourly ↔ Annual Salary - Convert between hourly, weekly, monthly and yearly pay
+ROI Calculator - Return on investment, with annualized return
+Freelance Rate Calculator - Hourly and day rate from your income goal, costs and tax
+FD Calculator - Fixed deposit maturity with quarterly, monthly or yearly compounding
+PPF Calculator - Public Provident Fund maturity over 15+ years with yearly deposits
+Retirement Calculator - How much to save each month to retire comfortably
+GPA & CGPA Calculator - Semester GPA and overall CGPA from grades and credits, with percentage
+Pregnancy Due Date Calculator - Estimated due date, week of pregnancy and trimester dates
+Typing Speed Test - Words per minute and accuracy with a live timer
+Keyboard Tester - Press keys to check every one works, with key codes
+Dead Pixel Test - Full-screen solid colors to spot dead or stuck pixels
+Screen Ruler - On-screen ruler in cm, inches and pixels, with calibration
+Flashcards - Make study cards and quiz yourself, saved on this device
+Kanban Board - To do, doing, done board saved in this browser
+Habit Tracker - Tick off daily habits and keep streaks, saved on this device
+
+=== text ===
+Markdown Editor - Write Markdown with a live, sanitized preview
+Markdown Preview - Render a Markdown file full-width
+Text Cleaner - Trim, dedupe, sort and clean up messy text
+Text Analyzer - Words, sentences, paragraphs, reading time
+Word Counter - Count words as you type or paste
+Character Counter - Characters with and without spaces, bytes
+Reading Time - Estimate reading and speaking time
+Remove Duplicate Lines - Keep the first of every repeated line
+Sort Lines - Alphabetical, natural or by length
+Reverse Lines - Flip the order of lines
+Remove Empty Lines - Delete blank lines
+Extract URLs - Pull every link out of text
+Extract Emails - Find every email address
+Extract Hashtags - Collect #hashtags from posts
+Extract Mentions - Collect @mentions from posts
+Case Converter - UPPER, lower, Title, Sentence and code cases
+camelCase - Convert text to camelCase
+PascalCase - Convert text to PascalCase
+snake_case - Convert text to snake_case
+kebab-case - Convert text to kebab-case
+Slug Generator - Turn titles into clean URL slugs
+Lorem Ipsum - Placeholder paragraphs, sentences or words
+Text Diff - Compare two versions of any text
+Find & Replace - Replace text with plain or regex search
+Line Numbers - Add or remove line numbers
+Whitespace Visualizer - Reveal tabs, NBSPs and invisible characters
+Markdown to HTML - Convert Markdown to clean, sanitized HTML
+HTML to Markdown - Convert HTML (sanitized first) into Markdown
+Markdown TOC Generator - Table of contents with GitHub-style anchors
+Markdown Link Extractor - Every link, image and reference in a Markdown file
+Markdown Formatter - Consistent headings, bullets and spacing
+Duplicate Word Finder - Overused words and accidental doubles like "the the"
+Repeated Phrase Finder - Phrases you used more than once
+Shuffle Lines - Randomize the order of lines
+Trim Whitespace - Remove spaces at the start and end of every line
+Remove Extra Spaces - Collapse runs of spaces into one
+Strip HTML Tags - Plain text from HTML markup
+Smart Quotes to Straight - Replace curly quotes and apostrophes with straight ones
+Extract Numbers - Pull every number out of text
+Extract Phone Numbers - Find phone numbers in text
+CONSTANT_CASE - Convert text to CONSTANT_CASE
+dot.case - Convert text to dot.case
+path/case - Convert text to path/case
+lowercase - Convert text to lowercase
+UPPERCASE - Convert text to UPPERCASE
+Title Case - Convert text to Title Case
+Sentence case - Convert text to Sentence case
+Sentence Counter - Sentences, average length and readability
+Paragraph Counter - How many paragraphs, words per paragraph
+Line Counter - Lines, blank lines and the longest line
+Markdown Diff - Compare two Markdown documents line by line
+Fancy Text Generator - 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere
+Bold Text Generator - 𝐁𝐨𝐥𝐝 Unicode text for posts and bios
+Italic Text Generator - 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere
+Cursive Text Generator - 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters
+Strikethrough Text - S̶t̶r̶i̶k̶e̶ through text with combining marks
+Upside Down Text - Flip text upside down (ʇxǝʇ uʍop ǝpısdn)
+Small Caps Text - sᴍᴀʟʟ ᴄᴀᴘs Unicode text
+Bubble Text - Ⓒⓘⓡⓒⓛⓔⓓ and squared letters
+Fancy Text to Plain Text - Turn Unicode-styled text back into normal letters
+Image to ASCII Art - Text art from an image, plain, Unicode blocks or coloured HTML
+PDF to Text - Extract the text layer from every page
+Text to PDF - Turn plain text into a clean, paginated PDF
+Markdown to PDF - Print Markdown as a styled PDF (any language)
+Unicode Character Inspector - Code point, UTF-8/16 bytes and type of every character
+Text Redactor - Black out emails, phone numbers, cards and names
+Encrypt Text - Turn a message into password-protected Base64
+Decrypt Text - Read a message encrypted with Encrypt Text
+Text to Speech - Read text aloud with your device's voices, adjustable speed and pitch
+Word Cloud Generator - Turn text into a word cloud image (PNG or SVG)
+
+=== design ===
+Color Picker - Pick and convert HEX, RGB, HSL, HSV and OKLCH
+Palette Generator - Harmonies, shades, tints and full scales
+Gradient Generator - Linear, radial and conic CSS gradients
+Shadow Generator - Layered CSS box-shadows with live preview
+Border Radius - Per-corner border-radius CSS
+Contrast Checker - WCAG 2 contrast ratio for text and UI
+Type Scale - Modular typographic scale as CSS
+Font Pairing - Try heading and body font combinations
+Font Preview - Preview local font files and type specimens
+SVG Viewer - Preview and inspect SVG safely
+SVG Optimizer - Minify SVG and strip editor metadata
+SVG to PNG - Rasterize SVG at any size
+SVG Inspector - viewBox, dimensions, elements and safety report
+Spacing Calculator - px ⇄ rem and spacing scales as CSS tokens
+Text Shadow Generator - Layered, 3D and neo-brutal text shadows
+Glassmorphism Generator - Frosted-glass cards with backdrop blur
+Neumorphism Generator - Soft UI surfaces: flat, concave, convex, pressed
+Neo-Brutalism Generator - Thick borders, hard shadows and tactile states
+CSS Button Generator - Solid, outline, soft and neo-brutal buttons with hover states
+CSS Blob Generator - Organic blob shapes with pure border-radius
+CSS Noise Generator - Grain texture as a tiny inline SVG
+CSS clamp() Generator - Fluid font sizes and spacing between two viewport widths
+Responsive Font Calculator - Font size that scales with the viewport, as clamp()
+Color Blindness Simulator - See images and palettes as people with color vision deficiencies do
+Background Generator - Wallpapers: mesh, gradients, noise and patterns at any size
+Mesh Gradient Generator - Soft, blended multi-color gradients
+Pattern Generator - Dots, grids, stripes, waves, checks and geometric patterns
+Noise Texture Generator - Grainy textures as PNG
+CSS Pattern Generator - Patterns you can copy as pure CSS backgrounds
+px ⇄ rem / em Converter - Pixels to rem and em (and back) for any root size
+Viewport Unit Calculator - vw, vh, vmin and vmax to pixels
+8px Grid Calculator - Snap sizes to an 8-point (or any) grid
+Golden Ratio Calculator - Split a size by φ and build a golden type scale
+Color Extractor - Pull the dominant colors out of an image
+Palette from Image - Turn a photo into a CSS-ready palette
+Favicon Generator - favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter
+Letter / Emoji Favicon - A favicon from a letter, initials or an emoji
+Sprite Sheet Generator - Pack icons or frames into one PNG with CSS and JSON
+Placeholder Image Generator - Dummy images of any size as PNG, JPG, WebP or SVG
+CSS Formatter - Beautify CSS rules and media queries
+CSS Playground - Try CSS against live HTML
+Code to Image - Beautiful highlighted code screenshots for slides and posts
+Lorem Ipsum - Placeholder paragraphs, sentences or words
+Aspect Ratio Calculator - Calculate and scale dimensions by ratio
+DPI & Print Size - Pixels, inches and DPI for printing
+=== media ===
+Audio Inspector - Format, duration, sample rate, tags and waveform
+Waveform Viewer - Render a waveform image for any audio file
+Audio Trimmer - Cut a section of audio and save it as WAV
+Video Metadata - Duration, resolution and frame preview
+Video Frame Extractor - Save frames at any time or interval as images
+Video Thumbnails - A grid of evenly spaced thumbnails from a video
+Video to GIF - Turn a short clip into an animated GIF
+GIF Frame Extractor - Split an animated GIF into individual frames
+Audio Spectrogram - See frequencies over time; find the dominant pitch
+Extract Audio from Video - Save a video's soundtrack as WAV (trim and fade optional)
+Change Audio Volume - Make audio louder or quieter, with fades
+Audio Fade In / Out - Add smooth fades to a clip
+Trim Video - Cut a clip out of a video and save it (re-encoded in real time)
+Crop Video - Crop to 1:1, 9:16, 4:5 or 16:9
+Compress Video - Smaller video by lowering resolution and bitrate
+Resize Video - Scale a video down to any size
+Remove Audio from Video - A silent copy of your video
+Images to GIF - Turn a set of images into an animated GIF
+Screen Recorder - Record your screen, a window or a tab, with mic and system audio
+Webcam Recorder - Record video from your camera and microphone
+Voice Recorder - Record audio from your microphone, save as WebM/M4A or WAV
+Webcam Photo - Take photos with your camera, with a countdown
+Change Audio Speed - Speed up or slow down audio (pitch follows, like a tape)
+Change Tempo (Keep Pitch) - Faster or slower audio without the chipmunk effect
+Pitch Shifter - Shift pitch up or down in semitones, keeping the length
+Reverse Audio - Play a recording backwards
+Normalize Audio - Raise the level so the loudest peak hits a target
+Remove Silence - Cut long pauses and trim silent starts and ends
+Stereo ↔ Mono - Mix to mono, duplicate to stereo, swap or extract channels
+Audio to WAV Converter - Convert MP3, M4A, Ogg, FLAC or video audio to WAV (16/24/32-bit, any sample rate)
+Audio Joiner - Merge several audio files into one, with gaps or crossfades
+Tone Generator - Sine, square, saw and triangle tones at any frequency
+White / Pink / Brown Noise - Noise for focus, sleep or acoustic testing
+Frequency Sweep - A tone gliding from low to high, test speakers and hearing
+Binaural Beats - Slightly different tones in each ear (headphones)
+DTMF Tone Generator - Telephone keypad tones for any number
+Metronome - Accurate clicks with accents, 30–260 BPM
+Rotate / Flip Video - Turn a sideways video upright or mirror it
+Change Video Speed - Speed up or slow down a video (audio pitch is kept)
+Video Converter (WebM / MP4) - Re-encode a video to WebM or MP4, whatever this browser can encode
+GIF Maker - Animated GIFs from a sequence of images
+=== security ===
+Password Generator - Strong random passwords with entropy estimate
+Passphrase Generator - Memorable multi-word passphrases
+Random String Generator - Random strings from any character set
+Secret Key Generator - 256-bit keys as hex, Base64 or Base64URL
+EXIF Viewer - See exactly what your photos reveal
+EXIF Remover - Remove location and camera data from photos
+Text Redactor - Black out emails, phone numbers, cards and names
+Token Inspector - Check a JWT's claims and expiry before using it
+Random Hex Generator - Secure random hexadecimal strings
+Random Base64 / Key Generator - Secure random bytes as hex, Base64 and Base64URL
+PIN Generator - Random numeric PINs
+File Hash / Checksum - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
+Encrypt File - Lock any file with a password (AES-256-GCM)
+Decrypt File - Open a .enc file encrypted with Encrypt File
+Encrypt Text - Turn a message into password-protected Base64
+Decrypt Text - Read a message encrypted with Encrypt Text
+2FA Code Generator (TOTP) - Live authenticator codes from a secret or otpauth:// link, plus setup QR codes
+Key Pair Generator - Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
+SSH Key Generator - id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
+RSA Key Generator - 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)
+Image Metadata - Inspect EXIF, camera, GPS and dimensions
+Remove Metadata - Strip EXIF and GPS data without re-encoding
+Blur & Redact - Hide faces, names and numbers before sharing
+Remove PDF Metadata - Strip author, software and XMP metadata
+Redact PDF (secure) - Black out text so it's truly removed, search or draw, then flatten
+Unlock PDF - Remove a PDF's password or printing/copying restrictions
+Protect PDF - Encrypt a PDF with a password (AES-256)
+Change PDF Password - Replace the password or permissions of a protected PDF
+Restrict PDF Permissions - Block copying, editing or printing without an open password
+JWT Decoder - Decode header and claims, verify HMAC signatures
+Base64 Encoder - Encode text or files as Base64 and data URLs
+Hash Generator - SHA-1, SHA-256, SHA-384, SHA-512 and HMAC
+UUID Generator - Generate UUID v4 and time-ordered v7 IDs
+URL Cleaner - Strip utm_, fbclid, gclid and other tracking from links
+JWT Generator / Signer - Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA
+File Inspector - Type, signature, metadata and hex for any file
+Password Strength Checker - How long a password would take to crack, and why
+
+=== social ===
+Social Image Maker - Post images for every platform, photo, background, headline
+Social Image Resizer - Fit a photo to any platform size with safe areas
+Instagram Post (1080×1080) - Square posts
+Instagram Story (1080×1920) - Stories and Reels covers with safe areas
+X / Twitter Post Image (1600×900) - In-feed images that don't get cropped
+X / Twitter Header (1500×500) - Profile header with avatar overlap guide
+LinkedIn Post (1200×627) - Feed images and article covers
+LinkedIn Banner (1584×396) - Profile background banner
+YouTube Thumbnail (1280×720) - Bold thumbnails with big readable text
+YouTube Banner (2560×1440) - Channel art with the TV/desktop/mobile safe area
+Open Graph Image (1200×630) - Link-preview images for websites and blogs
+Profile Picture Maker - Square or round avatars from any photo
+Social Character Counter - Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS
+Caption Formatter - Instagram-safe line breaks and tidy hashtags
+Line Break Formatter - Keep blank lines in Instagram and LinkedIn posts
+Hashtag Formatter - Turn words into clean, unique #CamelCase hashtags
+Thread Splitter - Split long text into numbered posts for X, Threads, Bluesky or Mastodon
+Meme Generator - Classic top and bottom text on any image
+Add Caption to Image - A clean caption bar above or below an image
+URL Cleaner - Strip utm_, fbclid, gclid and other tracking from links
+UTM Link Builder - Campaign URLs with utm_source, medium and campaign
+Code to Image - Beautiful highlighted code screenshots for slides and posts
+Extract Hashtags - Collect #hashtags from posts
+Extract Mentions - Collect @mentions from posts
+Fancy Text Generator - 30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere
+Bold Text Generator - 𝐁𝐨𝐥𝐝 Unicode text for posts and bios
+Italic Text Generator - 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode text that pastes anywhere
+Cursive Text Generator - 𝒮𝒸𝓇𝒾𝓅𝓉 and cursive Unicode letters
+Strikethrough Text - S̶t̶r̶i̶k̶e̶ through text with combining marks
+Upside Down Text - Flip text upside down (ʇxǝʇ uʍop ǝpısdn)
+Small Caps Text - sᴍᴀʟʟ ᴄᴀᴘs Unicode text
+Bubble Text - Ⓒⓘⓡⓒⓛⓔⓓ and squared letters
+QR Code Generator - Links, text, Wi-Fi, contacts and more, PNG or SVG
+=== business ===
+Invoice Generator - Professional invoices with line items, tax and discounts, saved as PDF
+Receipt Generator - Payment receipts as printable PDFs
+Quote / Estimate Generator - Price quotes with validity dates
+Simple Bill Generator - A quick bill for a customer
+Expense Report - Itemized expenses for reimbursement
+Packing Slip - Shipment contents without prices
+Profit Margin Calculator - Margin, markup and profit from cost and price
+Markup Calculator - Selling price from cost and markup
+Break-Even Calculator - Units and revenue needed to cover costs
+Revenue Calculator - Revenue now and projected with monthly growth
+Commission Calculator - Sales commission and total earnings
+Hourly ↔ Annual Salary - Convert between hourly, weekly, monthly and yearly pay
+ROI Calculator - Return on investment, with annualized return
+ROAS Calculator - Return on ad spend
+Conversion Rate Calculator - Conversions as a share of visitors
+CTR Calculator - Click-through rate from impressions and clicks
+CPM Calculator - Cost per thousand impressions
+CPC Calculator - Cost per click
+Timesheet to Invoice - Turn hours × rate into an invoice
+Purchase Order Generator - Purchase orders to send to suppliers
+Proforma Invoice - A preliminary invoice for quotes and customs
+Credit Note - Credit notes for refunds and invoice corrections
+Freelance Rate Calculator - Hourly and day rate from your income goal, costs and tax
+Signature Extractor - Lift a handwritten signature off paper as a transparent PNG
+UTM Link Builder - Campaign URLs with utm_source, medium and campaign
+Simple Interest - Interest on a principal without compounding
+VAT / GST / Sales Tax - Add or remove tax from a price
+Mortgage Calculator - Monthly payment, total interest and amortization
+QR Code Generator - Links, text, Wi-Fi, contacts and more, PNG or SVG
+Contact QR Code (vCard) - A scannable business card
+Barcode Generator - Code 128, EAN-13, UPC-A, EAN-8 and Code 39
+Amount in Words (Cheque Writer) - Money amounts written out for cheques and invoices
+=== file ===
+Batch Image Processor - Resize, convert and compress many images to a ZIP
+File Inspector - Type, signature, metadata and hex for any file
+ZIP Extractor - Browse a ZIP and extract selected files
+ZIP Creator - Bundle files and folders into a ZIP
+File Type Detector - Identify a file by its contents, not its name
+File Size Analyzer - See what takes up space in a folder
+Batch Rename - Rename many files with patterns, then download as ZIP
+Duplicate File Finder - Find identical files by content hash
+File Compare - Check whether two files are byte-for-byte identical
+Folder Overview - Count files by type across a dropped folder
+Archive Browser - Look inside ZIP files without extracting
+Hex Viewer - Raw bytes of any file in hex and ASCII, with search and an inspector
+Contact Sheet - Lay out many images in a captioned grid
+MIME Type Lookup - Find the MIME type for an extension, or the reverse
+File Hash / Checksum - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
+Encrypt File - Lock any file with a password (AES-256-GCM)
+Decrypt File - Open a .enc file encrypted with Encrypt File

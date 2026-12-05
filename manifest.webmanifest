@@ -1,0 +1,11 @@
+{
+  "name": "LOCALKIT",
+  "short_name": "LOCALKIT",
+  "description": "Private browser tools for PDF, images, data, code and text. No uploads, works offline.",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

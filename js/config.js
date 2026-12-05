@@ -8,7 +8,7 @@ export const SITE = {
   githubSponsors: "", // GitHub username
   kofi: "", // Ko-fi username
   contactEmail: "nikkid1066@gmail.com", // "Add your company" / sponsor emails go here
-  x: "https://x.com/nikstarr123", // X (Twitter) profile, shown in the top bar and footer
+  x: "https://x.com/localkitspace", // X (Twitter) profile, shown in the top bar and footer
   xAvatar: "icons/x-avatar.jpg", // your X profile picture, shown on the "DM me on X" card
   // Visitor counter (top left). Real visits from the free Abacus counter (abacus.jasoncameron.dev), plus offset.
   // +1 per visit (per browser tab session). The first visit shows offset + 1 = 1000, then 1001, 1002…

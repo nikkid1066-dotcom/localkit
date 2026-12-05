@@ -28,7 +28,7 @@ const head = ({ title, desc, path, json }) => [
   `<meta property="og:image:width" content="1200" />`,
   `<meta property="og:image:height" content="630" />`,
   `<meta name="twitter:card" content="summary_large_image" />`,
-  `<meta name="twitter:site" content="@nikstarr123" />`,
+  `<meta name="twitter:site" content="@localkitspace" />`,
   ...json.map(ld),
 ].map((l) => "  " + l).join("\n");
 
@@ -55,7 +55,7 @@ writeFileSync(indexPath, page(template, {
   title: HOME_TITLE, desc: HOME_DESC, path: "/",
   json: [{ "@context": "https://schema.org", "@type": "WebSite", name: "LOCALKIT", alternateName: ["localkit.space", "LocalKit"], url: SITE_URL + "/", description: HOME_DESC },
     { "@context": "https://schema.org", "@type": "WebApplication", name: "LOCALKIT", url: SITE_URL + "/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)",
-      description: HOME_DESC, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://x.com/nikstarr123"] }],
+      description: HOME_DESC, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://x.com/localkitspace"] }],
   body: `<h1>LOCALKIT: ${TOOLS.length} free private browser tools</h1><p>${esc(HOME_DESC)}</p>
         <h2>Categories</h2><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c).slice(1)}">${esc(c.n)} tools</a><span>${inCat(c.id).length} tools: ${esc(c.d)}</span></li>`).join("")}</ul>
         <h2>Popular tools</h2><ul>${popular.map((t) => `<li><a href="${toolPath(t).slice(1)}">${esc(t.n)}</a><span>${esc(t.d)}</span></li>`).join("")}</ul>`,

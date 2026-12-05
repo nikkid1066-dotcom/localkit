@@ -6,9 +6,10 @@ import { CALCS } from "../lib/calc-defs.js";
 import { CALCS2, localZone } from "../lib/calc-defs2.js";
 import { CALCS3 } from "../lib/design-defs.js";
 import { CALCS4 } from "../lib/calc-defs3.js";
+import { CALCS5 } from "../lib/calc-defs4.js";
 import { renderChart } from "../lib/data-chart.js";
 
-const ALL = { ...CALCS, ...CALCS2, ...CALCS3, ...CALCS4 };
+const ALL = { ...CALCS, ...CALCS2, ...CALCS3, ...CALCS4, ...CALCS5 };
 export const IMPLEMENTED = Object.keys(ALL);
 
 // ---------- currency ----------

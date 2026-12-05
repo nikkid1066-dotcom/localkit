@@ -99,6 +99,11 @@ CSV to SQL Insert - INSERT statements (and CREATE TABLE) from CSV
 JSON to SQL Insert - INSERT statements from an array of JSON objects
 Mock Data Generator - Synthetic users, orders and more, JSON, CSV, SQL or TypeScript
 Mock CSV Generator - Synthetic CSV datasets from a schema
+CSV to Markdown Table - Paste CSV and get a ready-to-paste Markdown table
+CSV to HTML Table - Turn CSV into a clean HTML <table>
+XML to JSON - Convert XML with attributes and repeated tags into JSON
+JSON to XML - Convert JSON into well-formed, indented XML
+Comma Separator - Turn a list into comma-separated values, or back into a list
 === image ===
 Photo Editor - Crop, adjust, filter, annotate and layer photos
 Screenshot Studio - Frame screenshots with backgrounds, shadows and annotations
@@ -199,6 +204,7 @@ Noise Texture Generator - Grainy textures as PNG
 CSS Pattern Generator - Patterns you can copy as pure CSS backgrounds
 GIF Frame Extractor - Split an animated GIF into individual frames
 Webcam Photo - Take photos with your camera, with a countdown
+Base64 to Image - Decode a Base64 string or data URI back into an image
 === developer ===
 Regex Tester - Live matching, capture groups and replace
 Regex Patterns - Ready-made patterns for emails, URLs, dates and more
@@ -334,6 +340,15 @@ Key Pair Generator - Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK
 SSH Key Generator - id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub
 RSA Key Generator - 2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)
 Open Graph Image (1200×630) - Link-preview images for websites and blogs
+XML to JSON - Convert XML with attributes and repeated tags into JSON
+JSON to XML - Convert JSON into well-formed, indented XML
+CSV to HTML Table - Turn CSV into a clean HTML <table>
+Base64 to Image - Decode a Base64 string or data URI back into an image
+Meta Tag Generator - SEO, Open Graph and X card tags for any page
+robots.txt Generator - Allow or block crawlers, including AI bots, and add your sitemap
+Sitemap Generator - Turn a list of URLs into a sitemap.xml
+Card Number Validator (Luhn) - Check a card number's checksum and network
+IBAN Validator - Check an IBAN's checksum and length for its country
 === everyday ===
 Unix Timestamp - Current epoch time and conversions
 Aspect Ratio Calculator - Calculate and scale dimensions by ratio
@@ -438,6 +453,24 @@ Flashcards - Make study cards and quiz yourself, saved on this device
 Kanban Board - To do, doing, done board saved in this browser
 Habit Tracker - Tick off daily habits and keep streaks, saved on this device
 
+Sleep Calculator - Best bedtimes or wake-up times by 90-minute sleep cycles
+Water Intake Calculator - How much water to drink a day for your weight and activity
+Body Fat Calculator - Body fat percentage with the U.S. Navy tape method
+Ideal Weight Calculator - Healthy weight range for your height, plus classic formulas
+Attendance Calculator - Classes you must attend, or can skip, to stay above 75%
+Marks Percentage Calculator - Total percentage and grade from subject marks
+Cooking Measurement Converter - Cups, spoons, grams and ounces for common ingredients
+Shoe Size Converter - US, UK/India, EU sizes and foot length
+Day of the Week Finder - Which weekday any date falls on, plus week and day number
+Moon Phase Calculator - Moon phase, illumination and the next full moon for any date
+Ohm's Law Calculator - Voltage, current, resistance and power
+Area & Perimeter Calculator - Squares, circles, triangles, ellipses and polygons
+Decimal to Fraction - Turn decimals into simplest fractions and mixed numbers
+Download Time Calculator - How long a file takes at your internet speed
+RD Calculator - Recurring deposit maturity with quarterly compounding
+Credit Card Payoff Calculator - Months to pay off a card and the interest you'll pay
+Gratuity Calculator - Gratuity under India's Payment of Gratuity Act
+ISBN Validator & Converter - Check an ISBN and convert between ISBN-10 and ISBN-13
 === text ===
 Markdown Editor - Write Markdown with a live, sanitized preview
 Markdown Preview - Render a Markdown file full-width
@@ -510,6 +543,17 @@ Decrypt Text - Read a message encrypted with Encrypt Text
 Text to Speech - Read text aloud with your device's voices, adjustable speed and pitch
 Word Cloud Generator - Turn text into a word cloud image (PNG or SVG)
 
+Add Prefix / Suffix to Lines - Put text before or after every line (bullets, quotes, commas)
+Remove Line Breaks - Join lines copied from PDFs and emails, keeping paragraphs
+Text Wrapper - Hard-wrap text at a fixed width for emails, commits and code comments
+Remove Accents - Turn café, São Paulo and Łódź into plain ASCII letters
+Remove Punctuation - Strip punctuation and symbols, optionally keeping apostrophes
+Remove Emojis - Delete every emoji, flag and skin-tone modifier from text
+Text Repeater - Repeat a word or line any number of times
+Comma Separator - Turn a list into comma-separated values, or back into a list
+NATO Phonetic Alphabet - Spell text as Alfa, Bravo, Charlie (and back)
+Caesar Cipher - Shift letters to encode or decode, or try every shift
+CSV to Markdown Table - Paste CSV and get a ready-to-paste Markdown table
 === design ===
 Color Picker - Pick and convert HEX, RGB, HSL, HSV and OKLCH
 Palette Generator - Harmonies, shades, tints and full scales
@@ -637,6 +681,8 @@ JWT Generator / Signer - Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA
 File Inspector - Type, signature, metadata and hex for any file
 Password Strength Checker - How long a password would take to crack, and why
 
+Caesar Cipher - Shift letters to encode or decode, or try every shift
+Card Number Validator (Luhn) - Check a card number's checksum and network
 === social ===
 Social Image Maker - Post images for every platform, photo, background, headline
 Social Image Resizer - Fit a photo to any platform size with safe areas
@@ -671,6 +717,9 @@ Upside Down Text - Flip text upside down (ʇxǝʇ uʍop ǝpısdn)
 Small Caps Text - sᴍᴀʟʟ ᴄᴀᴘs Unicode text
 Bubble Text - Ⓒⓘⓡⓒⓛⓔⓓ and squared letters
 QR Code Generator - Links, text, Wi-Fi, contacts and more, PNG or SVG
+WhatsApp Link Generator - A wa.me click-to-chat link with a ready message
+Meta Tag Generator - SEO, Open Graph and X card tags for any page
+Remove Emojis - Delete every emoji, flag and skin-tone modifier from text
 === business ===
 Invoice Generator - Professional invoices with line items, tax and discounts, saved as PDF
 Receipt Generator - Payment receipts as printable PDFs
@@ -704,6 +753,10 @@ QR Code Generator - Links, text, Wi-Fi, contacts and more, PNG or SVG
 Contact QR Code (vCard) - A scannable business card
 Barcode Generator - Code 128, EAN-13, UPC-A, EAN-8 and Code 39
 Amount in Words (Cheque Writer) - Money amounts written out for cheques and invoices
+WhatsApp Link Generator - A wa.me click-to-chat link with a ready message
+IBAN Validator - Check an IBAN's checksum and length for its country
+Gratuity Calculator - Gratuity under India's Payment of Gratuity Act
+Credit Card Payoff Calculator - Months to pay off a card and the interest you'll pay
 === file ===
 Batch Image Processor - Resize, convert and compress many images to a ZIP
 File Inspector - Type, signature, metadata and hex for any file
@@ -722,3 +775,4 @@ MIME Type Lookup - Find the MIME type for an extension, or the reverse
 File Hash / Checksum - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify downloads
 Encrypt File - Lock any file with a password (AES-256-GCM)
 Decrypt File - Open a .enc file encrypted with Encrypt File
+Download Time Calculator - How long a file takes at your internet speed

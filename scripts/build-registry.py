@@ -30,6 +30,8 @@ CATEGORIES = [
 
 # Ordered rules: first match wins. (regex on name, tech label)
 TECH_RULES = [
+    (r"^Base64 to Image$", "atob + Blob URL"),
+    (r"^XML to JSON$|^JSON to XML$", "DOMParser / Vanilla JS"),
     (r"Word to PDF", "mammoth.js + pdf-lib"),
     (r"^(Trim|Crop|Compress|Resize|Rotate / Flip|Remove Audio from) Video$|^Change Video Speed$|^Video Converter", "Canvas + MediaRecorder (real time)"),
     (r"^Video to GIF$", "Canvas + own GIF encoder"),
@@ -90,7 +92,7 @@ CAT_FALLBACK = {"file": "File API + DataView", "design": "CSS + Vanilla JS"}
 def slug(name: str) -> str:
     s = name.lower()
     s = s.replace("⇄", " to ").replace("↔", " to ").replace("&", " and ").replace("()", "")
-    s = s.replace("c++", "cpp")
+    s = s.replace("c++", "cpp").replace("'", "").replace("’", "")
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s
 

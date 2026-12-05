@@ -1,4 +1,5 @@
 // LOCALKIT app shell: routing, search, categories, favorites, recents, lazy tool loading, offline.
+import { HOME_TITLE, HOME_DESC, toolTitle, toolDesc, catTitle, catDesc, pathRoute } from "./seo.js";
 import { CATEGORIES, TOOLS } from "./registry.js";
 import { IMPL } from "./impl.js";
 import { $, esc, store, toast } from "./ui.js";
@@ -6,6 +7,8 @@ import { SITE } from "./config.js";
 import { heroHTML, mountHero } from "./hero.js";
 import { suggestHTML, mountSuggest } from "./suggest.js";
 import { t, catName, applyStatic, LANG } from "./i18n.js";
+import { mountLangMenu } from "./langmenu.js";
+import { mountSettings, getSettings, onSettings } from "./settings.js";
 const T = t; // alias for places where `t` is a tool variable
 
 for (const c of CATEGORIES) c.n = catName(c.id, c.n); // translated category names
@@ -171,18 +174,24 @@ async function mountTool(t, token) {
 }
 
 // ---------- router ----------
+// Routes live in the hash (#t-<id>, #c-<cat>). Static SEO pages (/tools/<id>/, /category/<id>/) stand for their route until a hash is set.
+let lastRouted = "";
+const currentRoute = () => decodeURIComponent(location.hash.slice(1)) || pathRoute() || "home";
+const onNav = () => { if (location.pathname + location.hash !== lastRouted) route(); };
 function route() {
   if (typeof cleanup === "function") { try { cleanup(); } catch {} }
   cleanup = null;
   const token = ++renderToken;
-  const h = decodeURIComponent(location.hash.slice(1)) || "home";
+  const h = currentRoute();
+  lastRouted = location.pathname + location.hash;
   const main = $("#main");
-  let active = "home", title = "LOCALKIT";
+  let active = "home", title = HOME_TITLE, desc = HOME_DESC;
   const q = $("#q");
   if (h.startsWith("t-") && byId.has(h.slice(2))) {
     const t = byId.get(h.slice(2));
     active = t.c[0];
-    title = `${t.n} · LOCALKIT`;
+    title = toolTitle(t);
+    desc = toolDesc(t);
     main.innerHTML = viewTool(t);
     if (ready(t)) {
       recents = [t.id, ...recents.filter((x) => x !== t.id)].slice(0, 12);
@@ -191,7 +200,9 @@ function route() {
     }
   } else if (h.startsWith("c-") && catById.has(h.slice(2))) {
     active = h.slice(2);
-    title = `${catById.get(active).n} tools · LOCALKIT`;
+    const n = TOOLS.filter((x) => x.c.includes(active)).length;
+    title = catTitle(catById.get(active), n);
+    desc = catDesc(catById.get(active), n);
     main.innerHTML = viewCategory(active);
   } else if (h === "all" || h === "ready") {
     active = "home";
@@ -210,9 +221,10 @@ function route() {
     const stopSuggest = mountSuggest(main, { search, grid });
     cleanup = () => { stopHero(); stopSuggest(); };
   }
-  if (q.value && !h.startsWith("t-")) q.value = "";
+  if (q.value) q.value = "";
   main.insertAdjacentHTML("beforeend", footer());
   document.title = title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
   renderSide(active);
   window.scrollTo(0, 0);
 }
@@ -225,6 +237,14 @@ function renderSearch(qs) {
 }
 
 // ---------- events ----------
+// A link to the page already showing (e.g. a search result for the open tool) fires no hashchange: route by hand.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.target.closest("[data-fav]") || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+  // On a static SEO page (<base href="/">) a hash link would reload the app at "/": switch URL in place instead.
+  else if (location.pathname !== "/" && pathRoute()) { e.preventDefault(); history.pushState(null, "", "/" + a.getAttribute("href")); route(); }
+});
 document.addEventListener("click", (e) => {
   const f = e.target.closest("[data-fav]");
   if (f) {
@@ -252,7 +272,7 @@ q.addEventListener("input", () => {
 q.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     const first = search(q.value)[0];
-    if (first) { location.hash = "t-" + first.id; q.blur(); }
+    if (first) { if (location.hash === "#t-" + first.id) route(); else location.hash = "t-" + first.id; q.blur(); }
   }
   if (e.key === "Escape") { q.value = ""; route(); q.blur(); }
 });
@@ -265,18 +285,31 @@ document.addEventListener("keydown", (e) => {
   }
 });
 applyStatic(TOOLS.length);
-window.addEventListener("hashchange", route);
+mountSettings();
+mountLangMenu();
+window.addEventListener("hashchange", onNav);
+window.addEventListener("popstate", onNav);
 route();
 
-// ---------- wave background (WebGL2; skipped if unsupported or when Save-Data is on) ----------
+// ---------- wave background (WebGL2; skipped if unsupported or when Save-Data is on). Colour/style come from Settings ----------
 if (!navigator.connection?.saveData) {
   import("./slats.js").then(({ mountSlats }) => {
-    const bg = mountSlats($("#bgfx"), { preset: "swell", color: "#A855F7", glintColor: "#ffffff", background: [0, 0, 0, 0] });
-    if (!bg) return;
-    // keep the waves moving on browsing pages, freeze them while a tool is open so it gets the full device
-    const sync = () => bg.setPaused(location.hash.startsWith("#t-"));
+    let bg = null;
+    const shade = (hex, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+    // keep the waves moving on browsing pages, freeze them while a tool is open (or Reduce motion is on)
+    const sync = () => bg?.setPaused?.(currentRoute().startsWith("t-") || getSettings().calm);
+    const apply = (o) => {
+      if (o.style === "off") { if (bg) { bg(); bg = null; } return; }
+      // dark mode: white glints on black; light mode: deep glints of the same hue so the waves still read on white
+      const glint = o.theme === "light" ? shade(o.wave, 0.45) : "#ffffff";
+      if (!bg) bg = mountSlats($("#bgfx"), { preset: o.style, color: o.wave, glintColor: glint, background: [0, 0, 0, 0] });
+      else bg.set({ preset: o.style, color: o.wave, glintColor: glint });
+      sync();
+    };
+    apply(getSettings());
+    onSettings(apply);
     addEventListener("hashchange", sync);
-    sync();
+    addEventListener("popstate", sync);
   }).catch(() => {});
 }
 

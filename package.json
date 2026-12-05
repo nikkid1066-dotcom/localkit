@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Privacy-first browser tool suite. Static files, no build step required to run.",
   "scripts": {
-    "build": "python3 scripts/build-registry.py && node scripts/build-impl.mjs",
+    "build": "echo 'Static site: nothing to build'",
+    "build:registry": "python3 scripts/build-registry.py && node scripts/build-impl.mjs",
     "serve": "python3 -m http.server 8080",
     "test": "python3 scripts/test-tools.py"
   }

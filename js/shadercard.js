@@ -14,15 +14,17 @@ void main(){
   vec2 uv=gl_FragCoord.xy/res;           // 0 at the bottom
   float asp=res.x/res.y;
   vec2 q=vec2(uv.x*asp,uv.y);
-  float t=time*.35;
-  // domain warp so the flame curls as it rises
-  vec2 w=vec2(fbm(q*1.7+vec2(0.,-t)),fbm(q*1.7+vec2(5.2,-t*1.3)));
-  float f=fbm(q*2.2+w*1.6+vec2(0.,-t*1.6));
-  // flame height wobbles across the card; strongest near the bottom
-  float top=.42+.22*fbm(vec2(q.x*1.3+t*.4,t*.6));
-  float body=smoothstep(top+.18,top-.25,uv.y-(f-.5)*.45);
+  float t=time*.6;
+  // domain warp so the flame curls as it rises; noise scrolls upward so the motion reads as rising
+  vec2 w=vec2(fbm(q*1.6+vec2(0.,-t*1.2)),fbm(q*1.6+vec2(5.2,-t*1.5)));
+  float f=fbm(q*2.4+w*1.8+vec2(t*.15,-t*2.2));
+  // flame height wobbles across the card and breathes over time; strongest near the bottom
+  float top=.40+.20*fbm(vec2(q.x*1.4+t*.5,t*.8))+.06*sin(t*1.7+q.x*3.);
+  float body=smoothstep(top+.18,top-.25,uv.y-(f-.5)*.55);
+  // licking tongues that break off and rise above the main body
+  float tongue=smoothstep(.62,.85,fbm(q*vec2(3.,1.6)+vec2(0.,-t*2.8)))*smoothstep(top+.35,top-.05,uv.y);
   float edge=smoothstep(0.,.08,uv.x)*smoothstep(1.,.92,uv.x);
-  float a=clamp(body*(.55+f*.9),0.,1.)*mix(.75,1.,edge);
+  float a=clamp(max(body*(.55+f*.9),tongue*.7),0.,1.)*mix(.75,1.,edge);
   // colour ramp: deep shade of the theme colour -> theme colour -> pale core
   vec3 deep=col*.35;vec3 pale=mix(col,vec3(1.),.55);
   vec3 c=mix(deep,col,smoothstep(.1,.55,a));c=mix(c,pale,smoothstep(.62,1.,a*(.7+f*.5)));
@@ -84,8 +86,8 @@ export function mountShaderCard(card, opts = {}) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  const still = () => calm || reduce.matches;
-  const loop = () => { raf = 0; if (!visible) return; draw((performance.now() - t0) / 1000); if (!still()) raf = requestAnimationFrame(loop); };
+  const still = () => calm; // site "Reduce motion" freezes it; the OS setting only slows it (see loop)
+  const loop = () => { raf = 0; if (!visible) return; const sec = (performance.now() - t0) / 1000; draw(reduce.matches ? frozenAt + sec * 0.25 : sec); if (!still()) raf = requestAnimationFrame(loop); };
   const kick = () => { if (still()) { cancelAnimationFrame(raf); raf = 0; draw(frozenAt); } else if (!raf && visible) raf = requestAnimationFrame(loop); };
 
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); });

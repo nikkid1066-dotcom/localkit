@@ -212,7 +212,7 @@ function route() {
     const stopSuggest = mountSuggest(main, { search, grid });
     cleanup = () => { stopHero(); stopSuggest(); };
   }
-  if (q.value && !h.startsWith("t-")) q.value = "";
+  if (q.value) q.value = "";
   main.insertAdjacentHTML("beforeend", footer());
   document.title = title;
   renderSide(active);
@@ -227,6 +227,12 @@ function renderSearch(qs) {
 }
 
 // ---------- events ----------
+// A link to the page already showing (e.g. a search result for the open tool) fires no hashchange: route by hand.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.target.closest("[data-fav]") || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+});
 document.addEventListener("click", (e) => {
   const f = e.target.closest("[data-fav]");
   if (f) {
@@ -254,7 +260,7 @@ q.addEventListener("input", () => {
 q.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     const first = search(q.value)[0];
-    if (first) { location.hash = "t-" + first.id; q.blur(); }
+    if (first) { if (location.hash === "#t-" + first.id) route(); else location.hash = "t-" + first.id; q.blur(); }
   }
   if (e.key === "Escape") { q.value = ""; route(); q.blur(); }
 });

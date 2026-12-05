@@ -27,5 +27,9 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((r) => {
     if (r.ok) caches.open(CACHE).then((c) => c.put(req, r.clone()));
     return r;
-  }).catch(() => caches.match("index.html"))));
+  }).catch(() => {
+    // Offline on a static SEO page (/tools/<id>/, /category/<id>/): open the cached app at the same route instead.
+    const m = req.mode === "navigate" && /^\/(tools|category)\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+    return m ? Response.redirect("/#" + (m[1] === "tools" ? "t-" : "c-") + m[2], 302) : caches.match("index.html");
+  })));
 });

@@ -83,3 +83,13 @@ Libraries should be **vendored** (copied into `js/vendor/`) and pinned before la
 7. ~~**Media**~~ (done in v1.0: 19 Web Audio tools with own WSOLA tempo/pitch, 12 video tools via Canvas + MediaRecorder in real time, screen / webcam / voice recorders). Later: WebCodecs + a muxer for faster-than-real-time video, ffmpeg.wasm for formats the browser can't play.
 8. ~~**File, Social, Security**~~ (done in v1.0: ZIP/TAR browse, extract and create, batch rename, duplicates, file compare, social image makers, file encryption, passphrases).
 9. **Launch polish**: vendor libraries, per-tool SEO pages (pre-render `/tools/<id>/` HTML for search engines), i18n, analytics-free usage counters.
+
+## Search engines (SEO)
+
+The app routes with hashes (`#t-<id>`), which Google does not index as separate pages. So `node scripts/build-seo.mjs` (run by `npm run build:registry`) generates, from `js/registry.js` and `index.html`:
+
+- `tools/<id>/index.html` and `category/<id>/index.html`: the same app with its own title, description, canonical URL, Open Graph tags, JSON-LD and a static pre-render. They use `<base href="/">`; `js/app.js` reads the route from the path until a hash is set.
+- `sitemap.xml` (every page) and `robots.txt`.
+- The `<!-- seo -->` and `<!-- body -->` blocks in `index.html` itself. Edit `index.html` outside those blocks; titles and descriptions live in `js/seo.js`.
+
+Commit the generated files: the site deploys without a build step.

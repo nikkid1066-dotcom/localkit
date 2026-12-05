@@ -210,7 +210,8 @@ MOUNT["habit-tracker"] = (root) => {
   const tick = setInterval(() => { if (!el.isConnected) return clearInterval(tick); if (key(noon()) !== shown) { shown = key(noon()); render(); } }, 60000);
   el.addEventListener("click", (e) => {
     const n = e.target.closest("[data-nav]"); if (n) { const v = +n.dataset.nav; offset = v === 0 ? 0 : Math.max(0, offset + v); render(); return; }
-    const c = e.target.closest(".ht-c"); if (c) { data.done[c.dataset.k] ? delete data.done[c.dataset.k] : (data.done[c.dataset.k] = 1); save(); }
+    // The whole day cell is a tap target, not only the small square inside it.
+    const td = e.target.closest(".ht-t tbody td"); const c = e.target.closest(".ht-c") || (td && td.querySelector(".ht-c:not(:disabled)")); if (c && !c.disabled) { data.done[c.dataset.k] ? delete data.done[c.dataset.k] : (data.done[c.dataset.k] = 1); save(); }
     const r = e.target.closest("[data-rm]"); if (r) { data.list.splice(+r.dataset.rm, 1); save(); }
   });
   q(el, "#f").onsubmit = (e) => { e.preventDefault(); const v = q(el, "#nh").value.trim(); if (v && !data.list.includes(v)) { data.list.push(v); q(el, "#nh").value = ""; save(); } };

@@ -991,8 +991,11 @@ input[type=color] { padding: 3px; width: 64px; height: 42px; cursor: pointer; }
 .ht-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ht-range { font-size: 15px; }
 .ht-now { margin-left: auto; color: var(--mute); font-size: 14px; }
-.ht-c { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg3); cursor: pointer; }
+.ht-c { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg3); cursor: pointer; touch-action: manipulation; }
+.ht-c:hover:not(:disabled) { border-color: var(--ok); }
 .ht-c.on { background: var(--ok); border-color: var(--ok); }
+.ht-c.on::after { content: "✓"; color: #fff; font-weight: 700; font-size: 16px; }
+.ht-t tbody td:has(.ht-c:not(:disabled)) { cursor: pointer; }
 .wc-cv { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .ps-meter { height: 10px; border-radius: 10px; background: var(--bg3); overflow: hidden; } .ps-meter i { display: block; height: 100%; width: 0; transition: width .3s, background .3s; }
 @media (max-width: 760px) { .fc-grid, .kb-cols { grid-template-columns: 1fr; } }

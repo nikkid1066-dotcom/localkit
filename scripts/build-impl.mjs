@@ -21,7 +21,7 @@ console.log(`${Object.keys(map).length} tools implemented across ${new Set(Objec
 // Precache list for the service worker: every shipped file, versioned by content hash.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-const files = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "icons/x-avatar.jpg", "css/app.css", "js/app.js", "js/hero.js", "js/i18n.js", "js/suggest.js", "js/slats.js", "js/lib/slats-shaders.js", "js/settings.js", "js/theme-boot.js", "js/langmenu.js", "js/shadercard.js", "js/ui.js", "js/config.js", "js/registry.js", "js/impl.js", "js/seo.js",
+const files = ["./", "index.html", "manifest.webmanifest", "icons/icon.svg", "favicon.ico", "icons/favicon-96.png", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/x-avatar.jpg", "css/app.css", "js/app.js", "js/hero.js", "js/i18n.js", "js/suggest.js", "js/slats.js", "js/lib/slats-shaders.js", "js/settings.js", "js/theme-boot.js", "js/langmenu.js", "js/shadercard.js", "js/ui.js", "js/config.js", "js/registry.js", "js/impl.js", "js/seo.js",
   ...readdirSync(dir).filter((f) => f.endsWith(".js")).sort().map((f) => "js/tools/" + f),
   ...readdirSync(new URL("../js/lib/", import.meta.url)).filter((f) => f.endsWith(".js")).sort().map((f) => "js/lib/" + f),
   ...readdirSync(new URL("../js/vendor/", import.meta.url)).filter((f) => /\.m?js$/.test(f)).sort().map((f) => "js/vendor/" + f)];

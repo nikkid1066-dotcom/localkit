@@ -91,7 +91,7 @@ function sponsorRail() {
   const real = SITE.sponsors.map((sp) => `<a class="sp-card" href="${esc(sp.url)}" target="_blank" rel="noopener sponsored">${sp.logo ? `<img src="${esc(sp.logo)}" alt="" width="44" height="44">` : `<span class="sp-ini">${esc(sp.name.slice(0, 1))}</span>`}<span class="sp-t"><b>${esc(sp.name)}</b><small>${esc(sp.tagline || "")}</small></span><span class="sp-go" aria-hidden="true">→</span></a>`);
   const handle = SITE.x ? SITE.x.split("/").pop().split("?")[0] : "";
   return `<p class="sp-h">${t("sponsoredBy")}</p>
-  <div class="sp-grid${real.length ? "" : " empty"}">${real.join("")}</div>
+  ${(() => { const m = companyMail(); if (m) real.push(`<a class="sp-card open sp-add" href="${esc(m)}"><span class="sp-ini">+</span><span class="sp-t"><b>Your company here</b><small>Email ${esc(SITE.contactEmail)}</small></span><span class="btn sp-add-btn">Add your company</span></a>`); return ""; })()}<div class="sp-grid${real.length ? "" : " empty"}">${real.join("")}</div>
   ${SITE.x ? `<p class="sp-h">${t("sponsorSlots")}</p><a class="sp-dm" href="${esc(SITE.x)}" target="_blank" rel="noopener">${SITE.xAvatar ? `<span class="sp-dm-av"><img src="${esc(SITE.xAvatar)}" alt="" width="72" height="72"><i>${X_ICON}</i></span>` : `<span class="sp-dm-ic">${X_ICON}</span>`}<span><small>${t("wantSlot")}</small><b>${t("dmX")}</b><span class="sp-dm-u">x.com/${esc(handle)} →</span></span></a>` : ""}`;
 }
 

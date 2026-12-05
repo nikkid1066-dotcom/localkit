@@ -1146,3 +1146,8 @@ html:not([lang="en"]):not([lang="es"]):not([lang="fr"]) :is(h1, h2, h3, .hh h1, 
 :root[data-theme="light"] .xcard-ic, :root[data-theme="light"] .xcard-go { background: #0e1320; color: #fff; }
 :root[data-theme="light"] .setpanel { background: rgb(15 20 30 / .25); }
 :root[data-theme="light"] .lang-menu, :root[data-theme="light"] .st-card { box-shadow: 0 24px 60px rgb(15 20 30 / .18); }
+
+/* Base64 to Image (v1.5) */
+.b2i-out { margin-top: 12px; }
+.b2i-img { display: grid; place-items: center; padding: 16px; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 12px; background: repeating-conic-gradient(rgba(127,127,127,.18) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+.b2i-img img { max-width: 100%; max-height: 60vh; image-rendering: auto; }

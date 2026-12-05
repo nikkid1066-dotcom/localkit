@@ -76,7 +76,9 @@ export function mountHero(root, { search, colors }) {
     if (e.key === "Escape") { input.value = ""; res = []; paint(); }
   });
   form.addEventListener("submit", (e) => { e.preventDefault(); if (res[sel]) location.hash = "t-" + res[sel].id; });
-  input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 150));
+  // keep focus in the box while a result is pressed, so a slow tap on a phone isn't lost to blur
+  list.addEventListener("pointerdown", (e) => e.preventDefault());
+  input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 300));
   input.addEventListener("focus", () => { if (res.length) list.hidden = false; });
 
   // glow field: soft colored orbs + faint linked dots, drawn on one canvas

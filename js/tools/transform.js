@@ -1,6 +1,7 @@
 // Generic "text in → text out" tool. One module powers dozens of catalog entries;
 // the registry entry picks the operation with opts.op.
 import { ioPanes, controls, debounce, utf8, bytes, $ } from "../ui.js";
+import { parseCSV, isNum } from "../lib/data-core.js";
 
 // ---------- helpers ----------
 const words = (s) =>
@@ -266,6 +267,158 @@ const OPS = {
   "small-caps-text": { fn: FANCY.smallCaps, sample: "small caps unicode text" },
   "bubble-text": { ctrls: [{ id: "s", label: "Style", type: "select", value: "bubble", options: [["bubble", "Circled"], ["squared", "Squared"]] }], fn: (s, v) => FANCY[v("s")](s), sample: "Circled letters 123" },
   "fancy-text-to-plain-text": { fn: fancyToPlain, sample: "𝐁𝐨𝐥𝐝 𝘪𝘵𝘢𝘭𝘪𝘤 Ⓑⓤⓑⓑⓛⓔ 🅂🅀🅄🄰🅁🄴🄳 ｗｉｄｅ" },
+  // ---------- v1.5 additions ----------
+  "add-prefix-suffix-to-lines": {
+    ctrls: [{ id: "pre", label: "Prefix", value: "- " }, { id: "suf", label: "Suffix", value: "" }, { id: "skip", label: "Skip empty lines", type: "checkbox", value: true }],
+    fn: (s, v) => lines(s).map((l) => (v("skip") && !l.trim() ? l : v("pre") + l + v("suf"))).join("\n"),
+    sample: "apples\nbread\nmilk\n\ncoffee",
+  },
+  "remove-line-breaks": {
+    ctrls: [{ id: "m", label: "Mode", type: "select", value: "para", options: [["para", "Keep paragraph breaks"], ["all", "Remove all line breaks"]] }, { id: "j", label: "Join with", type: "select", value: " ", options: [[" ", "A space"], ["", "Nothing"], [", ", "Comma + space"]] }],
+    fn: (s, v) => {
+      const join = (t) => t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(v("j"));
+      return v("m") === "all" ? join(s) : s.split(/\r?\n\s*\r?\n/).map(join).filter(Boolean).join("\n\n");
+    },
+    sample: "This text was copied from a PDF\nand every line breaks in the\nmiddle of a sentence.\n\nA second paragraph also\nbreaks too early.",
+  },
+  "text-wrapper": {
+    ctrls: [{ id: "w", label: "Wrap at (characters)", type: "number", value: 60, min: 10 }, { id: "cut", label: "Break long words", type: "checkbox" }],
+    fn: (s, v) => {
+      const W = Math.max(5, v("w") | 0);
+      return lines(s).map((l) => {
+        const out = []; let cur = "";
+        for (let w of l.split(/\s+/).filter(Boolean)) {
+          while (v("cut") && w.length > W) { if (cur) { out.push(cur); cur = ""; } out.push(w.slice(0, W)); w = w.slice(W); }
+          if (!cur) cur = w; else if ((cur + " " + w).length <= W) cur += " " + w; else { out.push(cur); cur = w; }
+        }
+        if (cur || !out.length) out.push(cur);
+        return out.join("\n");
+      }).join("\n");
+    },
+    sample: "Hard-wrap long lines of text at a fixed width, which is handy for plain-text emails, commit messages, README files and code comments that should stay readable in any editor.",
+  },
+  "remove-accents": {
+    fn: (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[ßæÆøØœŒłŁđĐþÞ]/g, (c) => ({ ß: "ss", æ: "ae", Æ: "AE", ø: "o", Ø: "O", œ: "oe", Œ: "OE", ł: "l", Ł: "L", đ: "d", Đ: "D", þ: "th", Þ: "Th" })[c]).normalize("NFC"),
+    sample: "Crème brûlée, jalapeño, naïve café in São Paulo. Straße, Øresund, Łódź, Ångström.",
+  },
+  "remove-punctuation": {
+    ctrls: [{ id: "keep", label: "Keep apostrophes in words", type: "checkbox", value: true }],
+    fn: (s, v) => s.replace(v("keep") ? /(?!(?<=\p{L})['’](?=\p{L}))[\p{P}\p{S}]/gu : /[\p{P}\p{S}]/gu, "").replace(/[ \t]{2,}/g, " "),
+    sample: "Hello, world! It's a \"great\" day — isn't it? (Yes: 100%.)",
+  },
+  "remove-emojis": {
+    fn: (s) => s.replace(/(\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator}|[‍️⃣])+/gu, "").replace(/[ \t]{2,}/g, " ").replace(/ +$/gm, ""),
+    sample: "Launch day 🚀🎉 Thanks everyone 🙏🏽 for the support ❤️ #localkit 🇮🇳",
+  },
+  "text-repeater": {
+    ctrls: [{ id: "n", label: "Repeat", type: "number", value: 5, min: 1, max: 10000 }, { id: "sep", label: "Separator", type: "select", value: "\n", options: [["\n", "New line"], [" ", "Space"], ["", "Nothing"], [", ", "Comma"]] }],
+    fn: (s, v) => { const n = Math.min(10000, Math.max(1, v("n") | 0)); if (s.length * n > 5e6) throw new Error("That would be over 5 million characters"); return Array(n).fill(s).join(v("sep")); },
+    sample: "Hello!",
+  },
+  "comma-separator": {
+    ctrls: [{ id: "d", label: "Direction", type: "select", value: "to", options: [["to", "List → comma separated"], ["from", "Comma separated → list"]] }, { id: "sep", label: "Separator", value: ", " }, { id: "q", label: "Quote items", type: "select", value: "", options: [["", "No quotes"], ["'", "'single'"], ['"', '"double"']] }],
+    fn: (s, v) => {
+      if (v("d") === "from") return s.split(/[,;\n\t]/).map((x) => x.trim().replace(/^(['"])(.*)\1$/, "$2")).filter(Boolean).join("\n");
+      return lines(s).map((l) => l.trim()).filter(Boolean).map((l) => v("q") + l + v("q")).join(v("sep"));
+    },
+    sample: "apple\nbanana\ncherry\ndate",
+  },
+  "nato-phonetic-alphabet": {
+    ctrls: [{ id: "d", label: "Direction", type: "select", value: "to", options: [["to", "Text → NATO words"], ["from", "NATO words → text"]] }],
+    fn: (s, v) => {
+      const W = "Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu".split(" ");
+      const D = "Zero One Two Three Four Five Six Seven Eight Nine".split(" ");
+      if (v("d") === "from") return s.split(/\n/).map((l) => l.split(/\s+/).filter(Boolean).map((w) => { const k = w.toLowerCase().replace(/[^a-z-]/g, ""); if (k === "space" || w === "/") return " "; const i = W.findIndex((x) => x.toLowerCase() === k || (k === "alpha" && x === "Alfa") || (k === "juliet" && x === "Juliett") || (k === "xray" && x === "X-ray")); if (i >= 0) return String.fromCharCode(65 + i); const j = D.findIndex((x) => x.toLowerCase() === k || (k === "niner" && x === "Nine")); return j >= 0 ? String(j) : w; }).join("")).join("\n");
+      return s.split(/\n/).map((l) => [...l].map((c) => { const u = c.toUpperCase(); if (u >= "A" && u <= "Z") return W[u.charCodeAt(0) - 65]; if (c >= "0" && c <= "9") return D[+c]; return c === " " ? "/" : c; }).join(" ")).join("\n");
+    },
+    sample: "Booking ABC123",
+  },
+  "caesar-cipher": {
+    ctrls: [{ id: "k", label: "Shift", type: "number", value: 3, min: -25, max: 25 }, { id: "d", label: "Direction", type: "select", value: "enc", options: [["enc", "Encode"], ["dec", "Decode"], ["all", "Try all 25 shifts"]] }],
+    fn: (s, v) => {
+      const sh = (t, k) => t.replace(/[a-z]/gi, (c) => { const b = c <= "Z" ? 65 : 97; return String.fromCharCode(((c.charCodeAt(0) - b + k) % 26 + 26) % 26 + b); });
+      if (v("d") === "all") return Array.from({ length: 25 }, (_, i) => `${String(i + 1).padStart(2)}: ${sh(s, -(i + 1))}`).join("\n");
+      return sh(s, (v("d") === "dec" ? -1 : 1) * (v("k") | 0));
+    },
+    sample: "Meet me at the old bridge at noon.",
+  },
+  "sitemap-generator": {
+    ctrls: [{ id: "cf", label: "Change frequency", type: "select", value: "", options: [["", "(leave out)"], ["daily", "daily"], ["weekly", "weekly"], ["monthly", "monthly"], ["yearly", "yearly"]] }, { id: "lm", label: "Add today as last modified", type: "checkbox", value: true }],
+    fn: (s, v) => {
+      const urls = uniq(lines(s).map((l) => l.trim()).filter(Boolean));
+      const bad = urls.find((u) => !/^https?:\/\/[^\s]+$/i.test(u)); if (bad) throw new Error(`Not a full URL: ${bad}`);
+      const x = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+      const today = new Date().toISOString().slice(0, 10);
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url>\n    <loc>${x(u)}</loc>${v("lm") ? `\n    <lastmod>${today}</lastmod>` : ""}${v("cf") ? `\n    <changefreq>${v("cf")}</changefreq>` : ""}\n  </url>`).join("\n")}\n</urlset>\n`;
+    },
+    stat: (s, out) => `${(out.match(/<url>/g) || []).length} URLs · save as sitemap.xml`,
+    sample: "https://example.com/\nhttps://example.com/about\nhttps://example.com/blog/first-post?lang=en&ref=home",
+  },
+  "csv-to-markdown-table": {
+    ctrls: [{ id: "al", label: "Align numbers right", type: "checkbox", value: true }],
+    fn: (s, v) => {
+      const { rows } = parseCSV(s.trim()); if (!rows.length) return "";
+      const w = Math.max(...rows.map((r) => r.length)), cell = (c) => String(c ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>");
+      const num = Array.from({ length: w }, (_, i) => v("al") && rows.length > 1 && rows.slice(1).every((r) => r[i] == null || r[i] === "" || isNum(r[i])));
+      const line = (r) => "| " + Array.from({ length: w }, (_, i) => cell(r[i])).join(" | ") + " |";
+      return [line(rows[0]), "| " + num.map((n) => (n ? "---:" : "---")).join(" | ") + " |", ...rows.slice(1).map(line)].join("\n");
+    },
+    sample: "Name,City,Score\nAna,Lisbon,91\nRavi,Pune,87.5\nMei,\"Taipei, TW\",78",
+  },
+  "csv-to-html-table": {
+    ctrls: [{ id: "hd", label: "First row is the header", type: "checkbox", value: true }],
+    fn: (s, v) => {
+      const { rows } = parseCSV(s.trim()); if (!rows.length) return "";
+      const e = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const tr = (r, tag) => `    <tr>${r.map((c) => `<${tag}>${e(c)}</${tag}>`).join("")}</tr>`;
+      const head = v("hd") ? `  <thead>\n${tr(rows[0], "th")}\n  </thead>\n` : "";
+      return `<table>\n${head}  <tbody>\n${(v("hd") ? rows.slice(1) : rows).map((r) => tr(r, "td")).join("\n")}\n  </tbody>\n</table>`;
+    },
+    sample: "Name,City,Score\nAna,Lisbon,91\nRavi,Pune,87.5\nMei,\"Taipei, TW\",78",
+  },
+  "xml-to-json": {
+    ctrls: [{ id: "attr", label: "Attribute prefix", value: "@" }, { id: "ind", label: "Indent", type: "select", value: "2", options: [["2", "2 spaces"], ["4", "4 spaces"], ["0", "Minified"]] }],
+    fn: (s, v) => {
+      const doc = new DOMParser().parseFromString(s, "application/xml"), pe = doc.querySelector("parsererror");
+      if (pe) throw new Error("Invalid XML: " + (pe.textContent.split("\n").find((l) => l.trim()) || "").slice(0, 140));
+      const conv = (el) => {
+        const o = {};
+        for (const a of el.attributes) o[v("attr") + a.name] = a.value;
+        const kids = [...el.children], text = [...el.childNodes].filter((n) => n.nodeType === 3 || n.nodeType === 4).map((n) => n.nodeValue).join("").trim();
+        if (!kids.length && !el.attributes.length) return text;
+        for (const k of kids) { const val = conv(k); if (k.tagName in o) { if (!Array.isArray(o[k.tagName])) o[k.tagName] = [o[k.tagName]]; o[k.tagName].push(val); } else o[k.tagName] = val; }
+        if (text) o["#text"] = text;
+        return o;
+      };
+      const r = doc.documentElement, n = +v("ind");
+      return JSON.stringify({ [r.tagName]: conv(r) }, null, n || undefined);
+    },
+    sample: `<?xml version="1.0"?>\n<library city="Pune">\n  <book id="1"><title>Clean Code</title><year>2008</year></book>\n  <book id="2"><title>Refactoring</title><year>1999</year></book>\n  <open>true</open>\n</library>`,
+  },
+  "json-to-xml": {
+    ctrls: [{ id: "root", label: "Root element (if needed)", value: "root" }, { id: "item", label: "Name for array items", value: "item" }],
+    fn: (s, v) => {
+      let data; try { data = JSON.parse(s); } catch (e) { throw new Error("Invalid JSON: " + e.message); }
+      const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const ea = (t) => e(t).replace(/"/g, "&quot;");
+      const tag = (k) => { let t = String(k).replace(/[^\p{L}\p{N}_.-]/gu, "_"); if (!/^[\p{L}_]/u.test(t) || /^xml/i.test(t)) t = "_" + t; return t; };
+      const node = (k, val, d) => {
+        const pad = "  ".repeat(d), t = tag(k);
+        if (Array.isArray(val)) return val.map((x) => node(k, x, d)).join("\n");
+        if (val === null) return `${pad}<${t}/>`;
+        if (typeof val !== "object") return `${pad}<${t}>${e(val)}</${t}>`;
+        const attrs = Object.entries(val).filter(([a]) => a.startsWith("@")).map(([a, x]) => ` ${tag(a.slice(1))}="${ea(x)}"`).join("");
+        const kids = Object.entries(val).filter(([a]) => !a.startsWith("@") && a !== "#text");
+        const text = val["#text"] != null ? e(val["#text"]) : "";
+        if (!kids.length) return `${pad}<${t}${attrs}>${text}</${t}>`;
+        return `${pad}<${t}${attrs}>${text}\n${kids.map(([a, x]) => node(a, x, d + 1)).join("\n")}\n${pad}</${t}>`;
+      };
+      const single = data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length === 1 && !Array.isArray(Object.values(data)[0]);
+      const body = single ? node(Object.keys(data)[0], Object.values(data)[0], 0) : node(v("root") || "root", Array.isArray(data) ? { [v("item") || "item"]: data } : data, 0);
+      return `<?xml version="1.0" encoding="UTF-8"?>\n${body}`;
+    },
+    sample: `{"library":{"@city":"Pune","book":[{"@id":"1","title":"Clean Code","year":2008},{"@id":"2","title":"Refactoring","year":1999}],"open":true}}`,
+  },
 };
 
 export const IMPLEMENTED = Object.keys(OPS);

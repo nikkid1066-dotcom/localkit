@@ -981,6 +981,16 @@ input[type=color] { padding: 3px; width: 64px; height: 42px; cursor: pointer; }
 .ht-t th, .ht-t td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
 .ht-t td:first-child, .ht-t th:first-child { text-align: left; min-width: 160px; }
 .ht-t th small { display: block; color: var(--mute); font-weight: 400; }
+.ht-t th { font-size: 12px; font-weight: 600; vertical-align: bottom; }
+.ht-t th small { font-size: 15px; color: var(--ink); font-weight: 600; }
+.ht-t th i { display: block; font-style: normal; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-ink); }
+.ht-t th em { display: block; font-style: normal; font-size: 10px; color: var(--accent-ink); }
+.ht-t .ht-today { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.ht-t th.ht-today { border-radius: 8px 8px 0 0; }
+.ht-c:disabled { opacity: .35; cursor: not-allowed; }
+.ht-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ht-range { font-size: 15px; }
+.ht-now { margin-left: auto; color: var(--mute); font-size: 14px; }
 .ht-c { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg3); cursor: pointer; }
 .ht-c.on { background: var(--ok); border-color: var(--ok); }
 .wc-cv { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }

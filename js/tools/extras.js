@@ -185,18 +185,31 @@ MOUNT["kanban-board"] = (root) => {
 // ---------- habit tracker ----------
 MOUNT["habit-tracker"] = (root) => {
   let data = store.get("habits", { list: ["Drink 8 glasses of water", "Read 20 minutes", "Walk 30 minutes"], done: {} });
-  const el = add(root, `<div class="ht"><form class="bar" id="f"><input id="nh" placeholder="New habit, e.g. Meditate 10 min" aria-label="New habit" style="flex:1;min-width:200px"><button class="btn">Add habit</button></form><div class="ht-wrap" id="grid"></div><pre id="out" class="qr-payload"></pre></div>`);
-  const key = (d) => d.toISOString().slice(0, 10);
-  const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - 13 + i); return d; });
-  const streak = (h) => { let n = 0; const d = new Date(); d.setHours(12, 0, 0, 0); if (!data.done[`${h}|${key(d)}`]) d.setDate(d.getDate() - 1); while (data.done[`${h}|${key(d)}`]) { n++; d.setDate(d.getDate() - 1); } return n; };
+  const el = add(root, `<div class="ht"><form class="bar" id="f"><input id="nh" placeholder="New habit, e.g. Meditate 10 min" aria-label="New habit" style="flex:1;min-width:200px"><button class="btn">Add habit</button></form><div class="ht-nav" id="nav"></div><div class="ht-wrap" id="grid"></div><pre id="out" class="qr-payload"></pre></div>`);
+  // Dates are keyed by the LOCAL calendar day (not UTC), so they always match the user's own clock.
+  const pad = (n) => String(n).padStart(2, "0");
+  const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const noon = (d = new Date()) => { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+  let offset = 0; // weeks back from the current one (0 = last week + this week)
+  // Two full weeks, Monday to Sunday: last week and the current week (which holds today).
+  const getDays = () => { const t = noon(); const mon = noon(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7) - 7 - offset * 7); return [...Array(14)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; }); };
+  const streak = (h) => { let n = 0; const d = noon(); if (!data.done[`${h}|${key(d)}`]) d.setDate(d.getDate() - 1); while (data.done[`${h}|${key(d)}`]) { n++; d.setDate(d.getDate() - 1); } return n; };
   const save = () => { store.set("habits", data); render(); };
+  const fmt = (d, o) => d.toLocaleDateString(undefined, o);
   const render = () => {
-    q(el, "#grid").innerHTML = `<table class="ht-t"><thead><tr><th>Habit</th>${days.map((d) => `<th title="${d.toDateString()}">${d.toLocaleDateString(undefined, { weekday: "narrow" })}<small>${d.getDate()}</small></th>`).join("")}<th>Streak</th><th></th></tr></thead><tbody>
-      ${data.list.map((h, i) => `<tr><td>${esc(h)}</td>${days.map((d) => { const k = `${h}|${key(d)}`; return `<td><button class="ht-c ${data.done[k] ? "on" : ""}" data-k="${esc(k)}" aria-pressed="${!!data.done[k]}" aria-label="${esc(h)} on ${d.toDateString()}"></button></td>`; }).join("")}<td><b>${streak(h)}🔥</b></td><td><button class="kb-x" data-rm="${i}" aria-label="Remove habit">×</button></td></tr>`).join("")}</tbody></table>`;
-    const today = key(new Date(new Date().setHours(12, 0, 0, 0)));
+    const days = getDays(), today = key(noon());
+    const range = `${fmt(days[0], { day: "numeric", month: "short" })} – ${fmt(days[13], { day: "numeric", month: "short", year: "numeric" })}`;
+    q(el, "#nav").innerHTML = `<button class="btn" data-nav="1" aria-label="Previous two weeks">‹ Earlier</button><b class="ht-range">${range}</b><button class="btn" data-nav="-1" ${offset ? "" : "disabled"} aria-label="Next two weeks">Later ›</button>${offset ? `<button class="btn" data-nav="0">Back to today</button>` : ""}<span class="ht-now">Today is ${fmt(noon(), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>`;
+    const head = days.map((d, i) => { const k = key(d), isT = k === today; const mon = i === 0 || d.getDate() === 1 ? `<i>${fmt(d, { month: "short" })}</i>` : ""; return `<th class="${isT ? "ht-today" : ""}" title="${fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}">${mon}${fmt(d, { weekday: "short" })}<small>${d.getDate()}</small>${isT ? "<em>Today</em>" : ""}</th>`; }).join("");
+    q(el, "#grid").innerHTML = `<table class="ht-t"><thead><tr><th>Habit</th>${head}<th>Streak</th><th></th></tr></thead><tbody>
+      ${data.list.map((h, i) => `<tr><td>${esc(h)}</td>${days.map((d) => { const dk = key(d), k = `${h}|${dk}`, fut = dk > today; return `<td class="${dk === today ? "ht-today" : ""}"><button class="ht-c ${data.done[k] ? "on" : ""}" data-k="${esc(k)}" ${fut ? "disabled" : ""} aria-pressed="${!!data.done[k]}" aria-label="${esc(h)} on ${fmt(d, { weekday: "long", day: "numeric", month: "long" })}"></button></td>`; }).join("")}<td><b>${streak(h)}🔥</b></td><td><button class="kb-x" data-rm="${i}" aria-label="Remove habit">×</button></td></tr>`).join("")}</tbody></table>`;
     q(el, "#out").textContent = `Today: ${data.list.filter((h) => data.done[`${h}|${today}`]).length} of ${data.list.length} habits done. Saved in this browser only.`;
   };
+  // Keep the dates current if the page stays open past midnight.
+  let shown = key(noon());
+  const tick = setInterval(() => { if (!el.isConnected) return clearInterval(tick); if (key(noon()) !== shown) { shown = key(noon()); render(); } }, 60000);
   el.addEventListener("click", (e) => {
+    const n = e.target.closest("[data-nav]"); if (n) { const v = +n.dataset.nav; offset = v === 0 ? 0 : Math.max(0, offset + v); render(); return; }
     const c = e.target.closest(".ht-c"); if (c) { data.done[c.dataset.k] ? delete data.done[c.dataset.k] : (data.done[c.dataset.k] = 1); save(); }
     const r = e.target.closest("[data-rm]"); if (r) { data.list.splice(+r.dataset.rm, 1); save(); }
   });

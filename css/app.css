@@ -862,6 +862,8 @@ input[type=color] { padding: 3px; width: 64px; height: 42px; cursor: pointer; }
 .hh-rot { display: inline-block; background: linear-gradient(90deg, #8eacff, #d36bff 45%, #ff6fae 70%, #ffa63d); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hh-sheen 8s linear infinite; }
 .hh-word { display: inline-block; transition: transform .26s ease, opacity .26s ease, filter .26s ease; }
 .hh-word.out { transform: translateY(.35em); opacity: 0; filter: blur(4px); }
+.hh-word.soft.out { transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .hh .hh-word { transition: opacity .26s ease !important; } }
 .hh-sub { margin: 0; max-width: 60ch; font-size: clamp(16px, 1.6vw, 19px); color: var(--mute); animation: hh-rise .7s .12s both; }
 .hh-search { position: relative; z-index: 6; width: min(640px, 100%); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 16px; color: var(--mute); background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); box-shadow: 0 10px 40px rgb(0 0 0 / .25); backdrop-filter: blur(8px); transition: border-color .2s, box-shadow .2s; animation: hh-rise .7s .18s both; }
 .hh-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), 0 10px 40px rgb(0 0 0 / .3); }

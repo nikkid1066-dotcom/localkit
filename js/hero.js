@@ -33,7 +33,9 @@ export function heroHTML({ total, cats, chips, actions = "" }) {
 export function mountHero(root, { search, colors }) {
   const el = root.querySelector(".hh");
   if (!el) return () => {};
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("calm");
+  const osReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const siteCalm = document.documentElement.classList.contains("calm");
+  const calm = osReduce || siteCalm;
   const stops = [];
 
   // count-up stats
@@ -52,13 +54,15 @@ export function mountHero(root, { search, colors }) {
 
   // rotating word
   const word = el.querySelector(".hh-word");
-  if (!calm && word) {
+  // The OS "reduce motion" setting only softens it to a slow crossfade; the site's own Reduce motion setting stops it.
+  if (!siteCalm && word && WORDS.length > 1) {
     let i = 0;
+    if (osReduce) word.classList.add("soft");
     const iv = setInterval(() => {
       i = (i + 1) % WORDS.length;
       word.classList.add("out");
       setTimeout(() => { word.textContent = WORDS[i]; word.classList.remove("out"); }, 260);
-    }, 2400);
+    }, osReduce ? 3200 : 2400);
     stops.push(() => clearInterval(iv));
   }
 

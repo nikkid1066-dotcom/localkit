@@ -29,7 +29,7 @@
     var light = o.theme === "light";
     r.setAttribute("data-theme", light ? "light" : "dark");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", light ? "#f2eee5" : "#141311");
+    if (m) m.setAttribute("content", light ? "#ffffff" : "#000000");
     return o;
   }
   window.lkThemeDefaults = DEF;

@@ -7,10 +7,10 @@ LAYOUT: sticky top bar (search drops to its own row on phones); category rail on
 */
 :root {
   color-scheme: dark;
-  --bg: light-dark(#f2eee5, #141311);
-  --bg2: light-dark(#faf8f3, #1b1a17);
-  --bg3: light-dark(#e8e3d7, #25231f);
-  --line: light-dark(#d6cfbf, #34312b);
+  --bg: light-dark(#ffffff, #000000);
+  --bg2: light-dark(#fafafa, #0f0f0f);
+  --bg3: light-dark(#f0f0f0, #1c1c1c);
+  --line: light-dark(#e3e3e3, #2a2a2a);
   --ink: light-dark(#1d1b17, #ede7db);
   --mute: light-dark(#665f52, #a29a8b);
   --accent: #e0592a;
@@ -28,7 +28,7 @@ LAYOUT: sticky top bar (search drops to its own row on phones); category rail on
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 @supports not (color: light-dark(#000, #fff)) {
-  :root { --bg: #141311; --bg2: #1b1a17; --bg3: #25231f; --line: #34312b; --ink: #ede7db; --mute: #a29a8b; --accent-ink: #ff8b5e; --ok: #7fc98f; --bad: #ff7a6b; --warn: #e9b44c; }
+  :root { --bg: #000000; --bg2: #0f0f0f; --bg3: #1c1c1c; --line: #2a2a2a; --ink: #ede7db; --mute: #a29a8b; --accent-ink: #ff8b5e; --ok: #7fc98f; --bad: #ff7a6b; --warn: #e9b44c; }
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 80px; }
@@ -860,6 +860,7 @@ input[type=color] { padding: 3px; width: 64px; height: 42px; cursor: pointer; }
 .hh h1 em { font-style: italic; font-weight: 400; color: var(--accent-ink); }
 .hh-word { display: inline-block; transition: transform .26s ease, opacity .26s ease; }
 .hh-word.out { transform: translateY(.3em); opacity: 0; }
+html.calm .hh-word { transition: none; } html.calm .hh-word.out { transform: none; }
 .hh-sub { margin: 0; max-width: 54ch; font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.55; color: var(--mute); }
 .hh-search { position: relative; z-index: 6; width: min(640px, 100%); display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 14px; border-radius: var(--r); color: var(--mute); background: var(--bg2); border: 1px solid var(--line); }
 .hh-search:focus-within { border-color: var(--ink); }
@@ -1416,3 +1417,4 @@ body { font-size: 16px; }
 .card { grid-template-rows: auto 1fr; min-height: 0; padding: 14px 14px 16px; }
 .card h3 { line-height: 1.3; align-items: baseline; }
 .card h3 .dot { transform: translateY(1px); }
+.bgfx:not(:has(canvas))::after { display: none; }

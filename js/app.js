@@ -394,4 +394,8 @@ window.addEventListener("offline", net);
 net();
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && window.top === window) {
   navigator.serviceWorker.register("sw.js").then(() => {}, () => {}); // blocked in sandboxed previews; fine
+  // A new version took over (after a deploy): reload once so visitors see it now, not on their next visit.
+  const hadSW = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
 }

@@ -30,10 +30,10 @@ export function mountHero(root, { search, colors }) {
   if (!el) return () => {};
   const stops = [];
 
-  // rotating word (PDFs → images → data …). Only the site's own Reduce motion setting stops it;
-  // with the OS setting on, the word still changes but without the slide (CSS drops the transition).
+  // rotating word (PDFs → images → data …). Nikki wants it to always change; with Reduce motion
+  // (the site's setting or the OS one) it just swaps without the slide (CSS drops the transition).
   const word = el.querySelector(".hh-word");
-  if (word && !document.documentElement.classList.contains("calm")) {
+  if (word) {
     let i = 0;
     const iv = setInterval(() => {
       i = (i + 1) % WORDS.length;

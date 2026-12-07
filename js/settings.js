@@ -19,12 +19,12 @@ const L = {
 const s = L[LANG] || L.en;
 
 // Swatches: [name, hex]. First one is the default for that row.
-const WAVES = [["Violet", "#A855F7"], ["Indigo", "#6366F1"], ["Blue", "#3B82F6"], ["Cyan", "#06B6D4"], ["Teal", "#14B8A6"], ["Green", "#22C55E"], ["Lime", "#84CC16"], ["Gold", "#EAB308"], ["Orange", "#F97316"], ["Red", "#EF4444"], ["Pink", "#EC4899"], ["Silver", "#CBD5E1"]];
-const ACCENTS = [["Blue", "#4D7CFF"], ["Violet", "#A855F7"], ["Indigo", "#6366F1"], ["Cyan", "#06B6D4"], ["Teal", "#14B8A6"], ["Green", "#22C55E"], ["Gold", "#EAB308"], ["Orange", "#F97316"], ["Red", "#EF4444"], ["Pink", "#EC4899"]];
+const WAVES = [["Rust", "#E0592A"], ["Violet", "#A855F7"], ["Indigo", "#6366F1"], ["Blue", "#3B82F6"], ["Cyan", "#06B6D4"], ["Teal", "#14B8A6"], ["Green", "#22C55E"], ["Lime", "#84CC16"], ["Gold", "#EAB308"], ["Orange", "#F97316"], ["Red", "#EF4444"], ["Pink", "#EC4899"], ["Silver", "#CBD5E1"]];
+const ACCENTS = [["Rust", "#E0592A"], ["Blue", "#4D7CFF"], ["Violet", "#A855F7"], ["Indigo", "#6366F1"], ["Cyan", "#06B6D4"], ["Teal", "#14B8A6"], ["Green", "#22C55E"], ["Gold", "#EAB308"], ["Orange", "#F97316"], ["Red", "#EF4444"], ["Pink", "#EC4899"]];
 const STYLES = ["swell", "tide", "storm", "signal", "off"];
 const SIZES = [[90, "A−"], [100, "A"], [112, "A+"], [125, "A++"]];
 
-let cur = window.lkReadSettings ? window.lkReadSettings() : { theme: "dark", wave: "#A855F7", accent: "#4d7cff", style: "swell", calm: false, size: 100 };
+let cur = window.lkReadSettings ? window.lkReadSettings() : { theme: "dark", wave: "#E0592A", accent: "#e0592a", style: "off", calm: false, size: 100 };
 const subs = new Set();
 export const getSettings = () => ({ ...cur });
 export const onSettings = (fn) => { subs.add(fn); return () => subs.delete(fn); };

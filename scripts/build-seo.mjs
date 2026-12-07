@@ -11,7 +11,7 @@ const root = new URL("../", import.meta.url);
 const at = (p) => new URL(p, root);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
-const OG_IMAGE = SITE_URL + "/icons/og.png";
+const OG_IMAGE = SITE_URL + "/icons/og.png?v=1000";
 const ALL = [...GROUPS, ...CATEGORIES]; // groups keep the old /category/<id>/ URLs; specific categories get their own
 const isGroup = new Set(GROUPS.map((g) => g.id));
 const catById = new Map(ALL.map((c) => [c.id, c]));

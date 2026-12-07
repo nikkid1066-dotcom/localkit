@@ -1,7 +1,7 @@
 // Runs before the page paints: applies the saved Settings (accent colour, motion, text size) so there is no flash.
 // Kept tiny and dependency-free; js/settings.js calls window.lkApplyTheme() again when something changes.
 (function () {
-  var DEF = { theme: "dark", wave: "#A855F7", accent: "#4d7cff", style: "swell", calm: false, size: 100 };
+  var DEF = { theme: "dark", wave: "#E0592A", accent: "#e0592a", style: "off", calm: false, size: 100 };
   function read() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem("lk:settings")) || {}; } catch (e) {}
@@ -20,7 +20,7 @@
     var r = document.documentElement, st = r.style, a = hex(o.accent);
     if (a && a.toLowerCase() !== DEF.accent) {
       st.setProperty("--accent", a);
-      st.setProperty("--accent-ink", "color-mix(in srgb, " + a + " 62%, #ffffff)");
+      st.setProperty("--accent-ink", "light-dark(color-mix(in srgb, " + a + " 75%, #000000), color-mix(in srgb, " + a + " 62%, #ffffff))");
       st.setProperty("--on-accent", onColor(a));
     } else { st.removeProperty("--accent"); st.removeProperty("--accent-ink"); st.removeProperty("--on-accent"); }
     st.setProperty("--wave", hex(o.wave) || DEF.wave);
@@ -29,7 +29,7 @@
     var light = o.theme === "light";
     r.setAttribute("data-theme", light ? "light" : "dark");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", light ? "#f6f7f9" : "#000000");
+    if (m) m.setAttribute("content", light ? "#f2eee5" : "#141311");
     return o;
   }
   window.lkThemeDefaults = DEF;

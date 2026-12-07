@@ -246,9 +246,10 @@ export function applyStatic(n) {
     l.href = `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, "+")}:wght@400;500;600;700&display=swap`;
     document.head.appendChild(l);
     const r = document.documentElement.style;
-    r.setProperty("--f-head", `"Space Grotesk", "${font}", system-ui, sans-serif`);
-    r.setProperty("--f-body", `"Inter", "${font}", system-ui, sans-serif`);
-    r.setProperty("--f-mono", `"JetBrains Mono", "${font}", ui-monospace, monospace`);
+    r.setProperty("--f-display", `"Fraunces", "${font}", Georgia, serif`);
+    r.setProperty("--f-head", `"IBM Plex Sans", "${font}", system-ui, sans-serif`);
+    r.setProperty("--f-body", `"IBM Plex Sans", "${font}", system-ui, sans-serif`);
+    r.setProperty("--f-mono", `"IBM Plex Mono", "${font}", ui-monospace, monospace`);
   }
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n, { n });
   for (const el of document.querySelectorAll("[data-i18n-ph]")) el.placeholder = t(el.dataset.i18nPh, { n });

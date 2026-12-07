@@ -19,6 +19,10 @@ fails = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME) if CHROME else p.chromium.launch()
     page = b.new_page(viewport={"width": 1280, "height": 900})
+    if os.environ.get("LK_LANG"):  # e.g. LK_LANG=hi: test in another language with a stand-in on-device translator
+        page.add_init_script("if (window.top === window) try { localStorage.setItem('lk:lang', JSON.stringify(%s)); localStorage.setItem('lk:trno:' + %s, '1');"
+                             "self.Translator = { availability: async () => 'available', create: async () => ({ translate: async (s) => '\u00ab' + s + '\u00bb' }) }; } catch (e) {}"
+                             % (json.dumps(os.environ["LK_LANG"]), json.dumps(os.environ["LK_LANG"])))
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))

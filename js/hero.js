@@ -1,5 +1,5 @@
 // LOCALKIT homepage hero: plain editorial header, inline search and a numbered category index.
-// No canvas, no count-up, no rotating word: the tools are the point, so the hero stays still.
+// No canvas or count-up; the headline word rotates through what the tools work on.
 import { esc } from "./ui.js";
 import { t } from "./i18n.js";
 
@@ -10,7 +10,7 @@ export function heroHTML({ total, cats, chips, actions = "" }) {
   return `<section class="hh" aria-labelledby="hh-title">
     <div class="hh-in">
       <p class="hh-kick">${t("badge")}</p>
-      <h1 id="hh-title">${t("headline").replace("{w}", `<em>${esc(WORDS[0])}</em>`)}</h1>
+      <h1 id="hh-title">${t("headline").replace("{w}", `<em class="hh-rot" aria-live="off"><span class="hh-word">${esc(WORDS[0])}</span></em>`)}</h1>
       <p class="hh-sub">${t("sub", { n: total })}</p>
       ${actions ? `<div class="hh-act">${actions}</div>` : ""}
       <form class="hh-search" role="search" autocomplete="off">
@@ -28,6 +28,20 @@ export function heroHTML({ total, cats, chips, actions = "" }) {
 export function mountHero(root, { search, colors }) {
   const el = root.querySelector(".hh");
   if (!el) return () => {};
+  const stops = [];
+
+  // rotating word (PDFs → images → data …). Only the site's own Reduce motion setting stops it;
+  // with the OS setting on, the word still changes but without the slide (CSS drops the transition).
+  const word = el.querySelector(".hh-word");
+  if (word && !document.documentElement.classList.contains("calm")) {
+    let i = 0;
+    const iv = setInterval(() => {
+      i = (i + 1) % WORDS.length;
+      word.classList.add("out");
+      setTimeout(() => { word.textContent = WORDS[i]; word.classList.remove("out"); }, 260);
+    }, 2400);
+    stops.push(() => clearInterval(iv));
+  }
 
   // inline search
   const input = el.querySelector("#hq"), list = el.querySelector("#hh-res"), form = el.querySelector(".hh-search");
@@ -48,5 +62,5 @@ export function mountHero(root, { search, colors }) {
   input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 300));
   input.addEventListener("focus", () => { if (res.length) list.hidden = false; });
 
-  return () => {};
+  return () => stops.forEach((f) => f());
 }

@@ -858,6 +858,8 @@ input[type=color] { padding: 3px; width: 64px; height: 42px; cursor: pointer; }
 .hh-kick::before { content: ""; width: 22px; height: 2px; align-self: center; background: var(--accent); }
 .hh h1 { margin: 0; max-width: 17ch; font: 500 clamp(38px, 6vw, 76px)/1.04 var(--f-display); letter-spacing: -0.01em; font-variation-settings: "opsz" 144, "SOFT" 30; }
 .hh h1 em { font-style: italic; font-weight: 400; color: var(--accent-ink); }
+.hh-word { display: inline-block; transition: transform .26s ease, opacity .26s ease; }
+.hh-word.out { transform: translateY(.3em); opacity: 0; }
 .hh-sub { margin: 0; max-width: 54ch; font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.55; color: var(--mute); }
 .hh-search { position: relative; z-index: 6; width: min(640px, 100%); display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 14px; border-radius: var(--r); color: var(--mute); background: var(--bg2); border: 1px solid var(--line); }
 .hh-search:focus-within { border-color: var(--ink); }

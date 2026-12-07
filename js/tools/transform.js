@@ -423,32 +423,38 @@ const OPS = {
 
 export const IMPLEMENTED = Object.keys(OPS);
 
-export default function mount(root, { tool }) {
-  const op = OPS[tool.id];
+export default function mount(root, { tool }) { return mountOp(root, OPS[tool.id], tool.id); }
+
+// Shared runner for text-in → text-out ops (also used by transform2.js). op.fn may return a Promise.
+export function mountOp(root, op, key) {
   let dirCtl;
   if (op.dir) {
     dirCtl = controls(root, [{ id: "dir", label: "Direction", type: "select", value: "enc", options: [["enc", "Encode  →"], ["dec", "←  Decode"]] }]);
   }
   const ctl = op.ctrls ? controls(root, op.ctrls) : null;
-  const io = ioPanes(root, { sample: op.sample ?? SAMPLE_PROSE, key: tool.id });
+  const io = ioPanes(root, { sample: op.sample ?? SAMPLE_PROSE, key });
   const v = (id) => (id === "dir" ? dirCtl.val("dir") : ctl.val(id));
   const err = document.createElement("p");
   err.className = "err";
   err.setAttribute("role", "status");
   io.el.after(err);
 
-  const run = () => {
-    const src = io.input.value;
+  let seq = 0;
+  const run = async () => {
+    const src = io.input.value, my = ++seq;
     if (op.auto && dirCtl && src && document.activeElement !== dirCtl.el.querySelector("select")) {
       // auto-pick decode when the input already looks encoded
       dirCtl.el.querySelector("select").value = op.auto(src) ? "dec" : "enc";
     }
     try {
-      const out = op.fn(src, v);
+      let out = op.fn(src, v);
+      if (out && typeof out.then === "function") out = await out;
+      if (my !== seq) return;
       io.output.value = out;
       err.textContent = "";
       io.stats.textContent = op.stat ? op.stat(src, out) : `${[...out].length.toLocaleString()} chars · ${bytes(utf8(out).length)}`;
     } catch (e) {
+      if (my !== seq) return;
       io.output.value = "";
       io.stats.textContent = "";
       err.textContent = "⚠ " + (e.message || "Could not convert this input");

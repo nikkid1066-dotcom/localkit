@@ -171,3 +171,4 @@ const clampDef = (prop, minPx, maxPx) => ({ fields: [S("prop", "Property", prop,
       html: v("prop") === "font-size" ? `<div class="d-clampdemo"><span style="font-size:${c.css};font-weight:700;line-height:1.15">${esc(v("sample"))}</span><small class="muted">Resize the window to see it scale.</small></div>` : "", note: "clamp() keeps the size between the two limits and scales smoothly between them. Using rem keeps it responsive to the reader's own font-size setting." }; } });
 CALCS3["css-clamp-generator"] = clampDef("padding", 16, 48);
 CALCS3["responsive-font-calculator"] = clampDef("font-size", 18, 40);
+export { rgba, swatch, colorRows, scale, cssBlock, stage, inkOn, colorOf, mix, rng, esc, r2, rgbToHsv };

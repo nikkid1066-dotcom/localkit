@@ -7,9 +7,13 @@ import { CALCS2, localZone } from "../lib/calc-defs2.js";
 import { CALCS3 } from "../lib/design-defs.js";
 import { CALCS4 } from "../lib/calc-defs3.js";
 import { CALCS5 } from "../lib/calc-defs4.js";
+import { CALCS6 } from "../lib/calc-defs5.js";
+import { CALCS7 } from "../lib/calc-defs6.js";
+import { CALCS8 } from "../lib/design-defs2.js";
+import { CALCS9 } from "../lib/gen-defs.js";
 import { renderChart } from "../lib/data-chart.js";
 
-const ALL = { ...CALCS, ...CALCS2, ...CALCS3, ...CALCS4, ...CALCS5 };
+const ALL = { ...CALCS, ...CALCS2, ...CALCS3, ...CALCS4, ...CALCS5, ...CALCS6, ...CALCS7, ...CALCS8, ...CALCS9 };
 export const IMPLEMENTED = Object.keys(ALL);
 
 // ---------- currency ----------

@@ -47,7 +47,8 @@ export function convert(q, x, from, to) {
   if (q === "temperature") return fromK[to](toK[from](x));
   const U = UNITS[q].u, f = U.find((u) => u[0] === from), t = U.find((u) => u[0] === to);
   if (!f || !t) throw new Error("Pick both units");
-  return (x * f[2]) / t[2];
+  const base = f[3] === "inv" ? f[2] / x : x * f[2];
+  return t[3] === "inv" ? t[2] / base : base / t[2];
 }
 const unitLabel = (q, id) => UNITS[q].u.find((u) => u[0] === id)?.[1] ?? id;
 const unitShort = (q, id) => (unitLabel(q, id).match(/\(([^)]+)\)$/)?.[1] || unitLabel(q, id).toLowerCase());
@@ -64,7 +65,7 @@ function converterResult(q, v) {
   return { main: `${fmtNum(y)} ${unitShort(q, to)}`, sub: `${fmtNum(x)} ${unitShort(q, from)} =`, table: { headers: ["Unit", "Value"], rows }, copyText: plain(y), note };
 }
 const unitOpts = (q) => UNITS[q].u.map(([id, l]) => [id, l]);
-function converter(q, x = 1) {
+export function converter(q, x = 1) {
   return { fields: [N("x", "Value", x), S("from", "From", UNITS[q].def[0], unitOpts(q)), S("to", "To", UNITS[q].def[1], unitOpts(q))], swap: ["from", "to"], calc: (v) => converterResult(q, v) };
 }
 

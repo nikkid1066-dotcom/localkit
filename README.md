@@ -1,8 +1,10 @@
 # LOCALKIT
 
-A privacy-first browser tool suite: 600 tools in 12 categories, all running on the user's device. No uploads, no server, works offline, deploys as plain static files.
+A privacy-first browser tool suite: 1000+ tools in 12 categories, all running on the user's device. No uploads, no server, works offline, deploys as plain static files.
 
-**Status (v1.5):** app shell, search, categories, favorites, offline support, a Sponsors page, and **all 600 tools working**, every one running on the device with nothing uploaded.
+**Status (v2.0):** app shell, search, categories, favorites, offline support, a Sponsors page, and **all 1002 tools working**, every one running on the device with nothing uploaded.
+
+v2.0 added 402 tools: on-device AI text tools (`js/tools/ai.js` + `js/lib/text-nlp.js`, using Chrome's built-in Summarizer, Translator, Rewriter and Prompt APIs when present, with offline rules otherwise), a document and ID card scanner (`js/tools/scan.js`, `js/lib/scan-core.js`), Excel tools with an own XLSX reader/writer (`js/tools/sheet.js`, `js/lib/xlsx.js`), attendance sheets (`js/tools/attend.js`), 30 image tools including an upscaler, enhancer, effects and an AI-image metadata detector (`js/lib/img-tools2.js`), NFT and generative art (`js/tools/genart.js`), about 180 calculators and converters (`js/lib/calc-defs5.js`, `calc-defs6.js`), gradient and CSS generators (`js/lib/design-defs2.js`), developer converters (`js/tools/devconv.js`), text tools and ciphers (`js/tools/writing.js`) and project/server/SEO generators (`js/lib/gen-defs.js`). The only feature that sends anything off the device is the optional imgbb upload, which uses the visitor's own imgbb API key and is clearly labelled.
 
 v0.7 added the **Everyday and Business categories**: one calculator engine (`js/tools/calc.js` with `js/lib/calc-defs.js` and `calc-defs2.js`) for 82 calculators, unit converters, clocks, time zones and secure random tools; live tools in `js/tools/live.js` (stopwatch, timer, Pomodoro, tone and noise generators, metronome, a safe-parser scientific calculator); QR codes and barcodes in `js/tools/codes.js` (qrcode-generator with UTF-8, jsQR or BarcodeDetector for scanning, Code 128/EAN/UPC/Code 39 written in `js/lib/barcode.js`); and ten business documents in `js/tools/docs.js` (live paper preview, PDF via pdf-lib, Print for full Unicode).
 

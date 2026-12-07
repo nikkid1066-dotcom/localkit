@@ -1,8 +1,8 @@
 // Search-engine titles, descriptions and URLs. Shared by the app (document.title / meta description)
 // and scripts/build-seo.mjs (static /tools/<id>/ and /category/<id>/ pages + sitemap.xml).
 export const SITE_URL = "https://localkit.space";
-export const HOME_TITLE = "LOCALKIT: 600 Free Private Online Tools for PDF, Image, Text & Code";
-export const HOME_DESC = "600 free online tools for PDF, images, data, code, text and more. Everything runs in your browser: no uploads, no sign-up, works offline. localkit.space";
+export const HOME_TITLE = "LOCALKIT: 1000 Free Private Online Tools for PDF, Image, Text & Code";
+export const HOME_DESC = "1000 free online tools for PDF, images, data, code, text and more. Everything runs in your browser: no uploads, no sign-up, works offline. localkit.space";
 
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:.]$/, "") + "…");
 

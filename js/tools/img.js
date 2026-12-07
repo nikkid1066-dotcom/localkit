@@ -2,7 +2,9 @@
 // quality → save. One image downloads directly; several go into a ZIP. Tool definitions: js/lib/img-tools.js.
 import { html, esc, copy, download, bytes as fmtBytes, controls, dropzone, toast, debounce } from "../ui.js";
 import { canvas, toCanvas, resize, decode, encode, canEncode, hasAlpha, zip, baseName, EXT, MIME, ctx2d, rgbHex, SAMPLES } from "../lib/img-core.js";
-import { TOOLS, startCamera } from "../lib/img-tools.js";
+import { TOOLS as T1, startCamera } from "../lib/img-tools.js";
+import { TOOLS2 } from "../lib/img-tools2.js";
+const TOOLS = { ...T1, ...TOOLS2 };
 
 export const IMPLEMENTED = Object.keys(TOOLS);
 const PREVIEW_MAX = 1200;

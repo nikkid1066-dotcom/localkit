@@ -776,3 +776,435 @@ File Hash / Checksum - SHA-256, SHA-384, SHA-512 and SHA-1 of any file, verify d
 Encrypt File - Lock any file with a password (AES-256-GCM)
 Decrypt File - Open a .enc file encrypted with Encrypt File
 Download Time Calculator - How long a file takes at your internet speed
+
+=== text ===
+Text Summarizer - Shorten long text into key points, a TL;DR or a headline, on your device
+Text Translator - Translate between 40+ languages with the AI built into Chrome, nothing uploaded
+Grammar Fixer - Fix grammar, spelling and punctuation mistakes in one click
+Paraphrasing Tool - Reword text in standard, fluent, formal, casual, natural or shorter style
+Tone Changer - Make text more formal, friendly, natural or direct
+Language Detector - Find out which language a text is written in
+AI Text Detector - Check text for patterns common in AI writing (signals, not proof)
+Keyword Extractor - Pull the key phrases and most used words out of any text
+On-Device AI Chat - Chat with the small AI model built into Chrome, fully offline
+
+=== pdf ===
+Document Scanner - Scan paper with your camera or photos: auto edges, straighten, clean, save as PDF
+ID Card Scanner - Scan both sides of an ID card onto one page at true size, as PDF or images
+
+=== data ===
+Excel Viewer - Open .xlsx spreadsheets in your browser, every sheet, no Excel needed
+Excel to Image - Turn a spreadsheet into a crisp PNG or JPG table image
+Excel to CSV - Convert any sheet of an .xlsx file to CSV
+Excel to JSON - Convert spreadsheet rows to JSON objects or arrays
+Excel to HTML Table - Convert a sheet into a clean HTML table
+Excel to PDF - Save a spreadsheet as a paged PDF table
+CSV to Excel - Turn CSV or pasted tables into a real .xlsx file
+JSON to Excel - Turn JSON records into an .xlsx spreadsheet
+CSV to Image - Paste a table and get a shareable table image
+
+=== everyday ===
+Attendance Sheet Maker - Printable monthly attendance register with weekends and holidays, as PDF, Excel or PNG
+Attendance Register - Mark daily attendance (present, absent, leave) and get monthly percentages
+
+=== image ===
+Image Upscaler - Enlarge images 1.5× to 4× with smooth steps, sharpening and noise cleanup
+Image Quality Enhancer - Fix dull, noisy or color-cast photos in one click
+Photo Denoiser - Smooth out grain and noise while keeping edges sharp
+Auto White Balance - Remove yellow, blue or green color casts automatically
+Auto Contrast - Stretch the tones so photos aren't flat or washed out
+Whiteboard Photo Cleaner - Turn photos of whiteboards and notes into clean, bright images
+Brightness & Contrast - Make images lighter, darker, punchier or softer
+Saturation Adjuster - Boost or mute colors, with a skin-safe vibrance mode
+Image Opacity Changer - Make an image semi-transparent (PNG)
+Add Drop Shadow to Image - Put a soft shadow behind a logo or cut-out
+Image Color Replacer - Swap one color in an image for another
+RGB Split Effect - Chromatic aberration look with shifted color channels
+Glitch Effect - Digital glitch art with sliced, shifted bands
+Oil Painting Effect - Turn photos into painterly brush strokes
+Cartoon Effect - Flat colors and bold outlines, like a comic
+Tilt-Shift Effect - Make scenes look like tiny models
+Mirror Image Effect - Mirror half of a photo or make a kaleidoscope
+Pixel Art Converter - Turn any picture into chunky retro pixel art
+Thermal Camera Effect - Heat-map look from any photo
+Night Vision Effect - Green night-vision goggles look
+Old Photo Effect - Faded, grainy vintage look
+Neon Glow Effect - Glowing neon outlines on black
+Polaroid Frame - Instant-photo frame with a handwritten caption
+Image Histogram - See the brightness and color spread of a photo
+Average Color of Image - Find the overall color of a picture
+AI Image Detector - Check an image file for AI labels (C2PA, “AI generated” tags, Stable Diffusion data)
+Image Embed Code Generator - HTML, Markdown, BBCode and CSS codes for any image, with optional imgbb upload
+Image Uploader (imgbb) - Upload to imgbb with your own free API key and get links and embed codes
+Thumbnail Generator - Make several thumbnail sizes of each image at once
+Carousel Splitter - Cut a wide image into seamless Instagram / LinkedIn carousel slides
+
+=== design ===
+NFT Art Generator - Build a collection from trait layers with rarity weights, export images + ERC-721 metadata
+Generative Art Generator - Flow fields, circle packing, Bauhaus, waves and more from a seed
+Pixel Avatar Generator - Cute symmetric 8-bit avatars from any name
+Identicon Generator - GitHub-style identicons from a username or email (PNG / SVG)
+
+=== everyday ===
+Pressure Converter - Bar, PSI, kPa, atm, mmHg and more
+Energy Converter - Joules, calories, kWh, BTU, eV and more
+Power Converter - Watts, kilowatts, horsepower and BTU/h
+Angle Converter - Degrees, radians, gradians, turns, arcminutes
+Frequency Converter - Hz, kHz, MHz, GHz and RPM
+Time Unit Converter - Seconds to centuries and everything between
+Force Converter - Newtons, kgf, pound-force, dynes
+Torque Converter - N·m, lb·ft, lb·in, kgf·m
+Density Converter - g/cm³, kg/m³, lb/ft³ and more
+Flow Rate Converter - L/min, m³/h, GPM, CFM
+Fuel Economy Converter - km/L, L/100 km, US and UK MPG
+Data Transfer Rate Converter - Mbps to MB/s and every other speed unit
+Acceleration Converter - m/s², g-force, ft/s²
+Illuminance Converter - Lux, foot-candles and phot
+Electric Current Converter - Amperes, milliamps, microamps
+Voltage Converter - Volts, millivolts, kilovolts
+Electrical Resistance Converter - Ohms, kilohms, megohms
+Electric Charge Converter - mAh, Ah, coulombs
+Capacitance Converter - pF, nF, µF and farads
+Radiation Dose Converter - Sieverts, rem, grays, rad
+Radioactivity Converter - Becquerels and curies
+Viscosity Converter - Centipoise, Pa·s, poise
+Typography Unit Converter - Points, pixels, picas, mm and em
+Magnetic Field Converter - Tesla and gauss
+Pythagorean Theorem Calculator - Find the missing side of a right triangle
+Triangle Calculator - Area, angles and radii from three sides
+Right Triangle Calculator - Solve a right triangle from any two values
+Circle Calculator - Radius, diameter, circumference and area from any one
+Regular Polygon Calculator - Area, angles and radii of any regular polygon
+3D Shape Volume Calculator - Volume of cylinders, spheres, cones, boxes and more
+Surface Area Calculator - Surface area of common 3D shapes
+Slope Calculator - Slope, angle, distance, midpoint and line equation from two points
+Trigonometry Calculator - sin, cos, tan and their inverses in degrees or radians
+System of Equations Solver - Solve 2 to 6 linear equations at once
+Matrix Calculator - Determinant, inverse, transpose, multiply and add matrices
+Cubic Equation Solver - All roots of ax³ + bx² + cx + d = 0
+Big Number Calculator - Exact math on huge whole numbers
+Permutation and Combination Calculator - nPr and nCr, with or without repetition
+Prime Factorization Calculator - Break a number into prime factors
+Factors Calculator - All factors and factor pairs of a number
+Prime Number Generator - List every prime in a range
+Fibonacci Sequence Generator - Exact Fibonacci numbers, as many as you like
+Arithmetic Sequence Calculator - nth term and sum of an arithmetic series
+Geometric Sequence Calculator - nth term and sum of a geometric series
+Long Division Calculator - Long division with every step shown
+Binary Calculator - Add, subtract, multiply and bitwise operations in binary
+Hex Calculator - Arithmetic and bitwise operations in hexadecimal
+Scientific Notation Converter - Numbers to scientific and engineering notation
+Significant Figures Calculator - Count and round significant figures
+Rounding Calculator - Round with half-up, banker's, ceiling or floor rules
+Percent Error Calculator - Percent error between measured and true values
+Speed Distance Time Calculator - Find speed, distance or time
+Z-Score Calculator - z-score and percentile of a value
+Normal Distribution Calculator - Probability between two values of a normal curve
+Binomial Probability Calculator - Exact and cumulative binomial probabilities
+Probability Calculator - And, or, not for two events
+Confidence Interval Calculator - Confidence interval for a mean
+Sample Size Calculator - How many survey responses you need
+Margin of Error Calculator - Margin of error for a poll or survey
+Correlation Coefficient Calculator - Pearson r from x, y pairs
+Linear Regression Calculator - Best-fit line, R² and predictions
+Wavelength Frequency Calculator - Convert wavelength and frequency for light or sound
+Kinetic Energy Calculator - Energy of a moving object
+Potential Energy Calculator - Gravitational potential energy on Earth and other planets
+Force Calculator (F = ma) - Solve Newton's second law for force, mass or acceleration
+Momentum Calculator - Momentum from mass and velocity
+Density Calculator - Density, mass or volume from the other two
+Projectile Motion Calculator - Range, height and flight time of a launched object
+Free Fall Calculator - Fall time and impact speed from a height
+Work and Power Calculator - Work done and power from force and distance
+Pendulum Calculator - Period and frequency of a simple pendulum
+Gravitational Force Calculator - Newton's law of gravitation
+Decibel Calculator - Ratios to dB, dB to ratios, add sound levels
+Half-Life Calculator - Remaining amount after radioactive decay
+Specific Heat Calculator - Heat energy needed to warm water and other materials
+Molar Mass Calculator - Molar mass and composition from a chemical formula
+Periodic Table Lookup - Atomic number, mass and category of every element
+Molarity Calculator - Molarity, mass of solute or volume of solution
+Dilution Calculator - C1V1 = C2V2 for lab dilutions
+pH Calculator - pH, pOH, [H+] and [OH-]
+Ideal Gas Law Calculator - Solve PV = nRT for any variable
+Resistor Color Code Calculator - Read 4 and 5 band resistor colors
+Voltage Divider Calculator - Output voltage of a resistor divider
+LED Resistor Calculator - The right resistor for an LED
+Resistors in Series and Parallel - Total resistance of several resistors
+Watts Volts Amps Calculator - Convert between watts, volts, amps and ohms
+Battery Life Calculator - How long a battery lasts at a given load
+
+=== business ===
+Payback Period Calculator - How long until an investment pays for itself
+Depreciation Calculator - Straight-line and declining-balance depreciation schedules
+Overtime Pay Calculator - Pay with overtime hours at a higher rate
+Customer Lifetime Value Calculator - Customer lifetime value (CLV)
+Customer Acquisition Cost Calculator - Customer acquisition cost and LTV to CAC ratio
+Churn Rate Calculator - Customer churn and retention rate
+Startup Runway Calculator - Months of runway from cash and burn rate
+Economic Order Quantity Calculator - Best order size to minimise inventory cost
+Inventory Turnover Calculator - Inventory turnover and days of stock
+Reorder Point Calculator - When to reorder stock, with safety stock
+Price Elasticity Calculator - Price elasticity of demand
+Engagement Rate Calculator - Social media engagement rate
+NPS Calculator - Net Promoter Score from survey answers
+AB Test Significance Calculator - Is your A/B test result statistically significant
+Financial Ratios Calculator - Margins, ROE, current and debt ratios
+Contribution Margin Calculator - Contribution margin and break-even units
+Ecommerce Profit Calculator - Profit per order after fees, shipping and ads
+YouTube Earnings Estimator - Rough YouTube earnings from views and RPM
+Late Fee Calculator - Late fee or interest on an overdue invoice
+Time Card Calculator - Weekly hours and pay from start and end times
+
+=== everyday ===
+Lumpsum Calculator - Growth of a one-time investment year by year
+SWP Calculator - Systematic withdrawal plan: how long your corpus lasts
+Future Value Calculator - Future value of savings with regular additions
+Present Value Calculator - What a future amount is worth today
+NPV Calculator - Net present value of a series of cash flows
+IRR Calculator - Internal rate of return of an investment
+Dividend Yield Calculator - Dividend yield and yearly dividend income
+Stock Profit Calculator - Profit or loss on a stock trade after fees
+Stock Average Calculator - Average buy price across several purchases
+Position Size Calculator - How many shares to buy for a set risk
+Salary Hike Calculator - New salary after a raise, and the raise percent
+Debt to Income Ratio Calculator - Monthly debt payments as a share of income
+Net Worth Calculator - Assets minus liabilities
+50/30/20 Budget Calculator - Split income into needs, wants and savings
+Emergency Fund Calculator - How big your emergency fund should be
+Loan Comparison Calculator - Compare two loans side by side
+Loan Prepayment Calculator - Interest and time saved by prepaying a loan
+Car Loan Calculator - Car loan payment with down payment and trade-in
+Home Affordability Calculator - How much house you can afford
+Rent vs Buy Calculator - Compare the cost of renting and buying a home
+Refinance Calculator - Savings and break-even of refinancing a loan
+APR Calculator - Real annual rate of a loan including fees
+Effective Annual Rate Calculator - Effective yearly rate from a nominal rate
+Interest Rate Calculator - Find the rate from loan amount and payment
+Gold Jewellery Price Calculator - Jewellery price from gold rate, purity, making charges and tax
+Trip Expense Splitter - Split shared trip costs and settle who owes whom
+Cost per Use Calculator - What an item really costs each time you use it
+Subscription Cost Calculator - Total monthly and yearly cost of subscriptions
+Income Tax Slab Calculator - Tax from your own slab table
+Rental Yield Calculator - Gross and net rental yield of a property
+Cap Rate Calculator - Capitalization rate of a rental property
+BMR Calculator - Basal metabolic rate and daily calories
+Macro Calculator - Daily protein, carbs and fat grams
+Protein Intake Calculator - How much protein you need per day
+Heart Rate Zone Calculator - Training heart rate zones
+Ovulation Calculator - Fertile window and ovulation date
+Period Calculator - Predict your next periods
+Waist to Hip Ratio Calculator - Waist to hip ratio and health risk
+Lean Body Mass Calculator - Lean body mass from height and weight
+Calories Burned Calculator - Calories burned by activity (MET)
+Steps to Distance Calculator - Convert steps to distance and calories
+One Rep Max Calculator - Estimate your one rep max
+Body Surface Area Calculator - Body surface area (Mosteller and others)
+Weight Loss Calculator - Time to reach a goal weight
+Paint Calculator - How much paint a room needs
+Tile Calculator - Number of tiles for a floor or wall
+Wallpaper Calculator - Wallpaper rolls for a room
+Concrete Calculator - Concrete volume and bags for slabs and columns
+Brick Calculator - Bricks and mortar for a wall
+Gravel Calculator - Gravel or sand volume and weight
+Roof Pitch Calculator - Roof pitch, angle and rafter length
+Stair Calculator - Stair rise, run and number of steps
+Square Footage Calculator - Area of rooms in square feet and metres
+AC Size Calculator - AC tonnage or BTU for a room
+Solar Panel Calculator - Solar panels and system size for your usage
+Water Tank Capacity Calculator - Litres and gallons in a tank
+Board Foot Calculator - Board feet of lumber
+Grade Calculator - Weighted grade from assignments
+Final Grade Calculator - Score needed on the final exam
+Test Score Calculator - Percentage and letter grade from a test score
+CGPA to Percentage Converter - Convert CGPA to percentage
+Percentage to CGPA Converter - Convert percentage to CGPA
+Mileage Calculator - Fuel mileage and cost per distance
+EV Charging Cost Calculator - Cost and time to charge an electric car
+Tire Size Calculator - Tire diameter and speedometer difference
+Age Difference Calculator - Age gap between two people
+Leap Year Checker - Is a year a leap year, and the next ones
+Zodiac Sign Calculator - Western zodiac sign from a birth date
+Chinese Zodiac Calculator - Chinese zodiac animal and element
+Life in Weeks Calculator - Your life drawn as a grid of weeks
+Calendar Generator - Printable monthly or yearly calendar
+
+=== design ===
+Gradient Text Generator - Text filled with a CSS gradient, optionally animated
+Gradient Border Generator - Gradient borders with rounded corners, optionally rotating
+Animated Gradient Generator - Moving gradient backgrounds in pure CSS
+Gradient Button Generator - Buttons with gradient fills and hover effects
+Gradient Palette Library - 40 ready-made gradients to copy as CSS
+Random Gradient Generator - Random linear, radial, conic and mesh gradients
+Radial Gradient Generator - Radial and repeating-radial gradients with a moveable center
+Conic Gradient Generator - Color wheels, CSS pie charts and checkerboards
+Gradient to Image - Turn any CSS gradient into an SVG or image wallpaper
+CSS Loader Generator - Spinners, dots, bars and progress loaders in pure CSS
+Clip Path Generator - CSS clip-path shapes: polygons, stars, arrows and more
+Cubic Bezier Generator - Easing curves with a live preview and 20 presets
+CSS Animation Generator - Bounce, shake, pulse, fade and more as @keyframes
+Flexbox Generator - Visual flexbox playground with CSS output
+CSS Grid Generator - Grid columns, rows, gaps and named areas
+CSS Filter Generator - blur, brightness, contrast, hue and more, live
+CSS Transform Generator - Translate, rotate, scale, skew and 3D transforms
+CSS Triangle Generator - Pure CSS triangles in any direction
+Toggle Switch Generator - Accessible on/off switch in HTML and CSS
+CSS Tooltip Generator - Tooltips with arrows using only CSS
+Custom Scrollbar Generator - Styled scrollbars for Chrome, Safari and Firefox
+Link Hover Effect Generator - Animated underline and highlight effects for links
+Text Stroke Generator - Outlined and hollow text with -webkit-text-stroke
+Glow Effect Generator - Neon glow for text, boxes and buttons
+CSS Media Query Generator - Breakpoints for Tailwind, Bootstrap or your own, plus handy queries
+CSS Specificity Calculator - Compare the specificity of CSS selectors
+Tailwind Color Scale Generator - 50–950 color scale for Tailwind, CSS variables or JSON
+CSS Variables Generator - Design tokens: colors, spacing, type and radius as CSS variables
+HEX to RGB Converter - Convert hex colors to rgb()
+RGB to HEX Converter - Convert red, green and blue values to a hex code
+HEX to HSL Converter - Convert hex colors to hsl()
+HSL to HEX Converter - Convert hue, saturation and lightness to hex
+RGB to CMYK Converter - CMYK percentages for print from any color
+CMYK to RGB Converter - Convert CMYK values to RGB and hex
+HEX to OKLCH Converter - Convert any color to modern oklch()
+Color Name Finder - The closest CSS named color to any color
+Color Mixer - Blend two colors in sRGB or OKLab
+Kelvin to RGB Converter - The color of light at any temperature
+Color Shades Generator - Tints, shades and tones of any color
+Color Contrast Grid - Contrast ratios for every pair in your palette
+SVG Wave Generator - Wavy section dividers as SVG
+Badge Generator - README badges as SVG files, no service needed
+SVG Circle Progress Generator - Circular progress rings as SVG
+SVG Star and Polygon Generator - Stars, polygons and starburst badges as SVG
+
+=== developer ===
+JSON to Go Struct - Go structs with json tags from sample JSON
+JSON to Python Dataclass - Typed Python dataclasses from JSON
+JSON to Java Class - Java records with Jackson annotations from JSON
+JSON to CSharp Class - C# classes with System.Text.Json attributes
+JSON to Kotlin Data Class - Kotlin data classes for kotlinx.serialization
+JSON to Rust Struct - Rust structs with serde derives
+JSON to Swift Struct - Swift Codable structs with CodingKeys
+JSON to Dart Class - Dart classes with fromJson and toJson for Flutter
+JSON to Zod Schema - Zod schemas and inferred TypeScript types
+JSON to YAML - Convert JSON to clean YAML
+CSV to YAML - Turn CSV rows into a YAML list
+JSON to TOML - Convert JSON to TOML config
+TOML to JSON - Parse TOML (Cargo, pyproject, Hugo) into JSON
+JSON to ENV - Flatten JSON into .env variables
+ENV to JSON - Turn a .env file into JSON
+JSON to Properties - Java .properties from JSON
+Properties to JSON - Java/Spring .properties to nested JSON
+INI to JSON - Parse INI files with sections into JSON
+JSON to INI - Write JSON as an INI file
+JSON to Markdown Table - Arrays of objects as a Markdown table
+Markdown Table to CSV - Markdown tables to CSV, TSV or JSON
+Markdown Table Formatter - Align and tidy Markdown tables
+HTML Table to CSV - Pull tables out of HTML as CSV, Markdown or JSON
+SQL Insert to CSV - Turn INSERT statements back into CSV
+JSON Path Finder - Every path in a JSON document, in JS, JSONPath, Pointer or jq style
+JS Object to JSON - Convert JavaScript object literals (comments, single quotes, trailing commas) to JSON
+JSON Merge - Deep-merge several JSON documents
+GraphQL Formatter - Pretty-print GraphQL queries and schemas
+HTML to JSX - Convert HTML to React JSX (className, style objects, self-closing tags)
+SVG to JSX - SVG icons as React components
+SVG to Data URI - SVG as a CSS background or data URI
+String Escape Unescape - Escape text for JS, JSON, Python, SQL, shell, CSV, regex and XML
+Lines to Array Converter - A list of lines as an array in 14 languages
+Base64URL Encoder Decoder - URL-safe Base64 for JWTs and links
+Punycode Converter - Convert international domain names to and from xn-- form
+UUID Inspector - Version, variant and timestamp inside a UUID
+ObjectId to Timestamp - Creation time inside a MongoDB ObjectId
+Snowflake ID Decoder - Creation time of Discord and X/Twitter IDs
+Docker Run to Compose - Convert docker run commands to docker-compose.yml
+HTTP Header Parser - Read raw HTTP headers and check security headers
+Cookie Parser - Decode Cookie and Set-Cookie headers and flag weak settings
+OpenAPI to Markdown - API docs in Markdown from an OpenAPI or Swagger file
+Postman to cURL - Turn a Postman collection into cURL commands
+Remove Code Comments - Strip comments from JS, CSS, HTML, Python, SQL and more
+Indentation Converter - Tabs to spaces and back, or change indent size
+
+=== text ===
+Reverse Text - Flip text backwards: characters, words or each word
+Alternating Case Converter - aLtErNaTiNg, random and inverted case
+Full Width Text Converter - Ｆｕｌｌ－ｗｉｄｔｈ aesthetic text and back
+Zalgo Text Generator - Glitchy, creepy text with combining marks
+Leetspeak Converter - Convert text to 1337 speak and back
+Pig Latin Translator - Translate English into Pig Latin
+Word Scrambler - Scramble letters or word order
+Bionic Reading Text - Bold the start of each word for faster reading
+Braille Translator - Text to Unicode Braille and back
+Sort Words Alphabetically - Sort words A to Z, Z to A or by length
+Anagram Checker - Check whether two words or phrases are anagrams
+Palindrome Checker - Check whether text reads the same backwards
+Letter Frequency Counter - How often each letter, character or word appears
+Passive Voice Detector - Find passive sentences in your writing
+Filler Word Finder - Spot and cut words like very, really and basically
+Headline Analyzer - Score a headline and get tips to improve it
+Keyword Density Checker - Keyword and phrase density for SEO
+Hashtag Generator - Hashtags from your caption or post
+Lines to Comma Separated List - Join lines into a list with commas, quotes or "and"
+Comma Separated to Lines - Split a comma list into one item per line
+Align Text Columns - Line up columns of text by a delimiter
+Filter Lines - Keep or remove lines containing words or a regex
+Text Justifier - Justify, center or right-align plain text to a width
+Invisible Character Remover - Remove zero-width spaces, soft hyphens and other hidden characters
+Unicode Normalizer - NFC, NFD, NFKC and NFKD normalization
+Text to HTML Paragraphs - Plain text to <p> and <br> with smart quotes and links
+Text to ASCII Banner - Big ASCII art letters from any text and font
+Comment Banner Generator - Boxed section headers for code comments
+=== security ===
+Vigenere Cipher - Encrypt and decrypt with the Vigenère cipher
+Atbash Cipher - The mirror-alphabet cipher
+Rail Fence Cipher - Zig-zag transposition cipher
+Baconian Cipher - Hide letters as A/B patterns
+A1Z26 Cipher - Letters to numbers (A=1 … Z=26) and back
+XOR Cipher - XOR text with a key, as hex
+Hash Identifier - Guess the hash type (MD5, SHA, bcrypt, crypt…)
+=== data ===
+Email Validator - Check a list of emails for format errors, typos and throwaway domains
+
+=== developer ===
+License Generator - MIT, ISC, BSD, Apache, GPL and Unlicense texts with your name
+README Generator - A clean README.md with install, usage and license sections
+Changelog Generator - CHANGELOG.md entries in the Keep a Changelog format
+Dockerfile Generator - Production Dockerfiles for Node, Python, Go, Java and static sites
+Docker Compose Generator - compose.yaml with Postgres, Redis, MySQL, Mongo and more
+GitHub Actions Workflow Generator - CI workflows for Node, Python, Go, Rust and GitHub Pages
+EditorConfig Generator - .editorconfig for consistent indentation
+Gitattributes Generator - .gitattributes for line endings, binaries and LFS
+Package JSON Generator - A starter package.json for npm packages
+TSConfig Generator - tsconfig.json for Node, browser, React or libraries
+Prettier Config Generator - .prettierrc with your formatting choices
+ESLint Config Generator - eslint.config.js flat config for JS, TS and React
+Makefile Generator - A self-documenting Makefile with common tasks
+Nginx Config Generator - Server blocks for static sites, reverse proxies and redirects
+Apache Virtual Host Generator - Apache VirtualHost config with HTTPS
+Caddyfile Generator - Caddy config with automatic HTTPS
+Redirect Rules Generator - Redirects for .htaccess, Nginx, Netlify, Cloudflare Pages and Vercel
+Security Headers Generator - HSTS, CSP, Referrer-Policy and more for your server
+Content Security Policy Generator - Build a CSP header step by step
+Systemd Service Generator - Run your app as a Linux service
+Kubernetes Deployment Generator - Deployment, Service and Ingress YAML
+SSH Config Generator - ~/.ssh/config with aliases, keys and jump hosts
+HTML Boilerplate Generator - A modern HTML5 starter page
+Web App Manifest Generator - manifest.webmanifest for installable web apps
+Security TXT Generator - security.txt (RFC 9116) for your website
+LLMs TXT Generator - llms.txt that helps AI assistants understand your site
+JSON Schema Validator - Check JSON against a JSON Schema (draft-07)
+ULID Generator - Sortable, URL-safe unique IDs
+Random IP Address Generator - Test IPv4, IPv6 and MAC addresses
+=== social ===
+Schema Markup Generator - JSON-LD structured data for Google rich results
+Hreflang Tag Generator - Language alternate tags for multilingual sites
+SERP Snippet Preview - See how your page looks in Google results
+Open Graph Preview - Link previews for Facebook, X, LinkedIn and WhatsApp
+YouTube Timestamp Link Generator - Links and embeds that start at a moment
+=== everyday ===
+Mailto Link Generator - Email links with subject, body, cc and bcc
+SMS Link Generator - Tap-to-text and tap-to-call links
+Email Signature Generator - A professional HTML email signature
+Calendar Event Link Generator - Add-to-calendar links for Google and Outlook, plus an .ics file
+Google Maps Link Generator - Maps links for places, directions and embeds
+Random Word Generator - Random English words for games, names and passwords
+Username Generator - Catchy usernames from your name or interests
+Random Date Generator - Random dates between two days
+Random Emoji Generator - A random handful of emoji

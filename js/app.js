@@ -146,7 +146,7 @@ function viewHome() {
   const contact = SITE.contactEmail ? `<a class="btn hh-contact" href="mailto:${esc(SITE.contactEmail)}?subject=${encodeURIComponent("Hello from LOCALKIT")}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>${t("contact")}</a>` : "";
   return `<div class="home-top">
     <div class="home-l">
-      ${heroHTML({ total: TOOLS.length, cats: CATEGORIES.length, actions: coffeeBtn("lg") + contact, chips: GROUPS.map((c) => ({ id: c.id, n: c.n, color: COLORS[c.id], count: count(c.id) })) })}
+      ${heroHTML({ total: TOOLS.length, cats: GROUPS.length, actions: coffeeBtn("lg") + contact, chips: GROUPS.map((c) => ({ id: c.id, n: c.n, color: COLORS[c.id], count: count(c.id) })) })}
       ${suggestHTML()}
     </div>
     <aside class="home-r" aria-label="Sponsors">${sponsorRail()}</aside>

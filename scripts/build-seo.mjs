@@ -4,7 +4,7 @@
 //   - sitemap.xml and robots.txt
 // Run: node scripts/build-seo.mjs   (part of `npm run build:registry`; commit the output)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
-import { CATEGORIES, TOOLS } from "../js/registry.js";
+import { GROUPS, CATEGORIES, TOOLS } from "../js/registry.js";
 import { SITE_URL, HOME_TITLE, HOME_DESC, toolPath, catPath, toolTitle, toolDesc, catTitle, catDesc } from "../js/seo.js";
 
 const root = new URL("../", import.meta.url);
@@ -12,8 +12,10 @@ const at = (p) => new URL(p, root);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const OG_IMAGE = SITE_URL + "/icons/og.png";
-const catById = new Map(CATEGORIES.map((c) => [c.id, c]));
-const inCat = (id) => TOOLS.filter((t) => t.c.includes(id));
+const ALL = [...GROUPS, ...CATEGORIES]; // groups keep the old /category/<id>/ URLs; specific categories get their own
+const isGroup = new Set(GROUPS.map((g) => g.id));
+const catById = new Map(ALL.map((c) => [c.id, c]));
+const inCat = (id) => (isGroup.has(id) ? TOOLS.filter((t) => t.c.includes(id)) : TOOLS.filter((t) => t.s === id));
 
 const head = ({ title, desc, path, json }) => [
   `<title>${esc(title)}</title>`,
@@ -57,36 +59,37 @@ writeFileSync(indexPath, page(template, {
     { "@context": "https://schema.org", "@type": "WebApplication", name: "LOCALKIT", url: SITE_URL + "/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)",
       description: HOME_DESC, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, sameAs: ["https://x.com/localkitspace"] }],
   body: `<h1>LOCALKIT: ${TOOLS.length} free private browser tools</h1><p>${esc(HOME_DESC)}</p>
-        <h2>Categories</h2><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c).slice(1)}">${esc(c.n)} tools</a><span>${inCat(c.id).length} tools: ${esc(c.d)}</span></li>`).join("")}</ul>
+        <h2>Categories</h2>${GROUPS.map((g) => `<h3><a href="${catPath(g).slice(1)}">${esc(g.n)} tools</a></h3><ul>${CATEGORIES.filter((c) => c.g === g.id).map((c) => `<li><a href="${catPath(c).slice(1)}">${esc(c.n)}</a><span>${inCat(c.id).length} tools: ${esc(c.d)}</span></li>`).join("")}</ul>`).join("")}
         <h2>Popular tools</h2><ul>${popular.map((t) => `<li><a href="${toolPath(t).slice(1)}">${esc(t.n)}</a><span>${esc(t.d)}</span></li>`).join("")}</ul>`,
 }));
 
 // ---- category + tool pages (rebuilt from scratch so removed tools disappear) ----
 for (const d of ["tools", "category"]) if (existsSync(at(d))) rmSync(at(d), { recursive: true });
-for (const c of CATEGORIES) {
+for (const c of ALL) {
   const list = inCat(c.id), n = list.length;
+  const trail = isGroup.has(c.id) ? [["LOCALKIT", "/"], [c.n, catPath(c)]] : [["LOCALKIT", "/"], [catById.get(c.g).n, catPath(catById.get(c.g))], [c.n, catPath(c)]];
   mkdirSync(at(`category/${c.id}/`), { recursive: true });
   writeFileSync(at(`category/${c.id}/index.html`), page(template, {
     base: true, title: catTitle(c, n), desc: catDesc(c, n), path: catPath(c),
-    json: [crumbsLD([["LOCALKIT", "/"], [c.n, catPath(c)]]),
+    json: [crumbsLD(trail),
       { "@context": "https://schema.org", "@type": "CollectionPage", name: `${c.n} tools`, url: SITE_URL + catPath(c), description: catDesc(c, n),
         mainEntity: { "@type": "ItemList", numberOfItems: n, itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: SITE_URL + toolPath(t), name: t.n })) } }],
-    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><span>${esc(c.n)}</span></nav>
-        <h1>${n} free ${esc(c.n)} tools</h1><p>${esc(c.d)}.</p>${note}${links(list)}`,
+    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span>${isGroup.has(c.id) ? "" : `<a href="${catPath(catById.get(c.g)).slice(1)}">${esc(catById.get(c.g).n)}</a><span>/</span>`}<span>${esc(c.n)}</span></nav>
+        <h1>${n} free ${esc(c.n)} tools</h1><p>${esc(c.d)}.</p>${note}${isGroup.has(c.id) ? `<ul>${CATEGORIES.filter((k) => k.g === c.id).map((k) => `<li><a href="${catPath(k).slice(1)}">${esc(k.n)}</a></li>`).join("")}</ul>` : ""}${links(list)}`,
   }));
 }
 for (const t of TOOLS) {
-  const c = catById.get(t.c[0]);
-  const related = TOOLS.filter((x) => x !== t && x.c.some((k) => t.c.includes(k))).slice(0, 12);
+  const c = catById.get(t.c[0]), sub = catById.get(t.s);
+  const related = [...TOOLS.filter((x) => x !== t && x.s === t.s), ...TOOLS.filter((x) => x !== t && x.s !== t.s && x.c.some((k) => t.c.includes(k)))].slice(0, 12);
   mkdirSync(at(`tools/${t.id}/`), { recursive: true });
   writeFileSync(at(`tools/${t.id}/index.html`), page(template, {
     base: true, title: toolTitle(t), desc: toolDesc(t), path: toolPath(t),
-    json: [crumbsLD([["LOCALKIT", "/"], [c.n, catPath(c)], [t.n, toolPath(t)]]),
+    json: [crumbsLD([["LOCALKIT", "/"], [c.n, catPath(c)], [sub.n, catPath(sub)], [t.n, toolPath(t)]]),
       { "@context": "https://schema.org", "@type": "WebApplication", name: t.n, url: SITE_URL + toolPath(t), description: t.d,
         applicationCategory: c.id === "developer" ? "DeveloperApplication" : c.id === "design" ? "DesignApplication" : c.id === "media" ? "MultimediaApplication" : c.id === "business" ? "BusinessApplication" : "UtilitiesApplication",
         operatingSystem: "Any (web browser)", browserRequirements: "Requires JavaScript", isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, isPartOf: { "@type": "WebSite", name: "LOCALKIT", url: SITE_URL + "/" } }],
-    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><a href="${catPath(c)}">${esc(c.n)}</a></nav>
+    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><a href="${catPath(c)}">${esc(c.n)}</a><span>/</span><a href="${catPath(sub)}">${esc(sub.n)}</a></nav>
         <h1>${esc(t.n)}</h1><p>${esc(t.d)}.</p>${note}<p class="loading">Loading ${esc(t.n)}…</p>
         <h2>Related tools</h2>${links(related)}`,
   }));
@@ -94,7 +97,7 @@ for (const t of TOOLS) {
 
 // ---- sitemap + robots ----
 const today = new Date().toISOString().slice(0, 10);
-const urls = [["/", "1.0"], ...CATEGORIES.map((c) => [catPath(c), "0.8"]), ...TOOLS.map((t) => [toolPath(t), "0.6"])];
+const urls = [["/", "1.0"], ...ALL.map((c) => [catPath(c), "0.8"]), ...TOOLS.map((t) => [toolPath(t), "0.6"])];
 writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, pr]) => `  <url><loc>${SITE_URL}${p}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(at("robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-console.log(`SEO: index.html + ${CATEGORIES.length} category pages + ${TOOLS.length} tool pages, sitemap.xml with ${urls.length} URLs`);
+console.log(`SEO: index.html + ${ALL.length} category pages + ${TOOLS.length} tool pages, sitemap.xml with ${urls.length} URLs`);

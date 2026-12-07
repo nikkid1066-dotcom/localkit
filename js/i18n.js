@@ -221,6 +221,7 @@ export const LANG = pick();
 export const RTL = LANG === "ar";
 const FONTS = { hi: "Noto Sans Devanagari", bn: "Noto Sans Bengali", te: "Noto Sans Telugu", ta: "Noto Sans Tamil", ar: "Noto Sans Arabic", ja: "Noto Sans JP", zh: "Noto Sans SC" };
 const dict = D[LANG];
+export const DICT = dict;
 
 export function t(key, vars = {}) {
   let s = dict[key] ?? D.en[key] ?? key;

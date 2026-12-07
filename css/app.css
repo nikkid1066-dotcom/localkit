@@ -1277,3 +1277,8 @@ html.calm .cat3:hover, html.calm .cat3:hover .ic3 { transform: none; }
 .kgrp-h, .sec-h:has(h2 .ic3) { align-items: center; }
 .cat-head { flex-wrap: nowrap; }
 @media (max-width: 760px) { .cat-head .ic3 { width: 48px; height: 48px; } .cat-head h1 { font-size: 26px; } }
+
+/* on-device translation offer (js/autotr.js) */
+.lk-trbar { position: fixed; z-index: 60; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; background: var(--bg3); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.lk-trbar p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.45; }
+.lk-trbar-a { display: flex; gap: 8px; flex-wrap: wrap; }

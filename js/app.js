@@ -10,9 +10,12 @@ import { t, catName, applyStatic, LANG } from "./i18n.js";
 import { mountLangMenu } from "./langmenu.js";
 import { mountSettings, getSettings, onSettings } from "./settings.js";
 import { mountShaderCard } from "./shadercard.js";
+import { SUB_IDS, SUB_NAMES } from "./i18n-cats.js";
+import { startAutoTranslate } from "./autotr.js";
 const T = t; // alias for places where `t` is a tool variable
 
-for (const g of GROUPS) g.n = catName(g.id, g.n); // translated group names
+for (const g of GROUPS) { g.en = g.n; g.n = catName(g.id, g.n); } // translated group names
+for (const c of CATEGORIES) { c.en = c.n; const i = SUB_IDS.indexOf(c.id); c.n = SUB_NAMES[LANG]?.[i] || c.n; } // translated subcategory names
 
 // Two levels: 14 broad groups (t.c, old category ids) split into specific categories (t.s).
 const COLORS = {};
@@ -39,7 +42,7 @@ let renderToken = 0;
 
 // ---------- search ----------
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/⇄|↔/g, " to ");
-const INDEX = TOOLS.map((t) => ({ t, name: norm(t.n), desc: norm(t.d), tags: t.c.join(" ") + " " + norm(catById.get(t.s).n) + " " + norm(t.t) }));
+const INDEX = TOOLS.map((t) => ({ t, name: norm(t.n), desc: norm(t.d), tags: t.c.join(" ") + " " + norm(catById.get(t.s).n) + " " + norm(catById.get(t.s).en) + " " + norm(t.t) }));
 const ALIASES = { pwd: "password", img: "image", pic: "image", photo: "image", b64: "base64", ts: "timestamp", epoch: "timestamp", guid: "uuid", md: "markdown", sha: "hash", checksum: "hash", beautify: "format", prettify: "format", jpeg: "jpg", count: "counter", words: "word" };
 export function search(q) {
   const terms = norm(q).split(/\s+/).filter(Boolean).map((w) => ALIASES[w] || w);
@@ -162,7 +165,7 @@ function viewHome() {
 function viewCategory(id) {
   const c = catById.get(id);
   const list = inCat(id);
-  const head = `<div class="thead cat-head" style="--c:${COLORS[id]}">${ico(id, 64)}<div><h1>${esc(c.n)}</h1><p>${LANG === "en" || !isGroup.has(id) ? esc(c.d) + ". " : ""}${t("catSub", { n: list.length })}</p></div></div>`;
+  const head = `<div class="thead cat-head" style="--c:${COLORS[id]}">${ico(id, 64)}<div><h1>${esc(c.n)}</h1><p><span>${esc(c.d)}.</span> ${t("catSub", { n: list.length })}</p></div></div>`;
   if (isGroup.has(id)) {
     const subs = subsOf(id);
     const sections = subs.map((s) => `<div class="sec-h"><h2 id="s-${s.id}"><a href="#c-${s.id}">${ico(s.id, 30)}${esc(s.n)}</a></h2><a href="#c-${s.id}">${t("nTools", { n: count(s.id) })}</a></div>${grid(list.filter((x) => x.s === s.id))}`).join("");
@@ -326,6 +329,7 @@ document.addEventListener("keydown", (e) => {
 applyStatic(TOOLS.length);
 mountSettings();
 mountLangMenu();
+startAutoTranslate();
 window.addEventListener("hashchange", onNav);
 window.addEventListener("popstate", onNav);
 route();

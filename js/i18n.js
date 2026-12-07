@@ -26,7 +26,7 @@ const D = {
     favSub: "Tools you starred, kept in this browser only.", favEmpty: "Star a tool with ☆ to keep it here.",
     addFav: "☆ Add to favorites", isFav: "★ Favorite", runsHere: "Runs on this device", related: "Related tools",
     results: "{n} results", oneResult: "1 result", noMatch: "No matches", resultsFor: "for “{q}”. Press Enter to open the first one.",
-    cat: { pdf: "PDF", image: "Image", data: "Data", developer: "Developer", design: "Design", media: "Media", security: "Security", social: "Social", text: "Text", business: "Business", file: "File", everyday: "Everyday" },
+    cat: { pdf: "PDF", image: "Image", data: "Data", developer: "Developer", design: "Design", media: "Media", security: "Security", social: "Social", text: "Text", business: "Business", file: "File", everyday: "Everyday", money: "Money", math: "Math & Science" },
   },
   hi: {
     search: "{n} टूल खोजें…", localOnly: "सिर्फ़ लोकल", follow: "फ़ॉलो करें", visitors: "विज़िटर", language: "भाषा",
@@ -46,7 +46,7 @@ const D = {
     favSub: "आपके स्टार किए टूल, सिर्फ़ इसी ब्राउज़र में सेव।", favEmpty: "किसी टूल को ☆ से स्टार करें ताकि वह यहाँ रहे।",
     addFav: "☆ पसंदीदा में जोड़ें", isFav: "★ पसंदीदा", runsHere: "इसी डिवाइस पर चलता है", related: "मिलते-जुलते टूल",
     results: "{n} नतीजे", oneResult: "1 नतीजा", noMatch: "कोई नतीजा नहीं", resultsFor: "“{q}” के लिए। पहला खोलने के लिए Enter दबाएँ।",
-    cat: { pdf: "PDF", image: "इमेज", data: "डेटा", developer: "डेवलपर", design: "डिज़ाइन", media: "मीडिया", security: "सुरक्षा", social: "सोशल", text: "टेक्स्ट", business: "बिज़नेस", file: "फ़ाइल", everyday: "रोज़मर्रा" },
+    cat: { pdf: "PDF", image: "इमेज", data: "डेटा", developer: "डेवलपर", design: "डिज़ाइन", media: "मीडिया", security: "सुरक्षा", social: "सोशल", text: "टेक्स्ट", business: "बिज़नेस", file: "फ़ाइल", everyday: "रोज़मर्रा", money: "पैसा", math: "गणित और विज्ञान" },
   },
   zh: {
     search: "搜索 {n} 个工具…", localOnly: "仅本地", follow: "关注", visitors: "位访客", language: "语言",
@@ -66,7 +66,7 @@ const D = {
     favSub: "你收藏的工具，仅保存在此浏览器中。", favEmpty: "用 ☆ 收藏工具，它就会出现在这里。",
     addFav: "☆ 加入收藏", isFav: "★ 已收藏", runsHere: "在本设备上运行", related: "相关工具",
     results: "{n} 个结果", oneResult: "1 个结果", noMatch: "没有匹配项", resultsFor: "搜索 “{q}”。按 Enter 打开第一个。",
-    cat: { pdf: "PDF", image: "图片", data: "数据", developer: "开发", design: "设计", media: "媒体", security: "安全", social: "社交", text: "文本", business: "商务", file: "文件", everyday: "日常" },
+    cat: { pdf: "PDF", image: "图片", data: "数据", developer: "开发", design: "设计", media: "媒体", security: "安全", social: "社交", text: "文本", business: "商务", file: "文件", everyday: "日常", money: "理财", math: "数学与科学" },
   },
   es: {
     search: "Buscar entre {n} herramientas…", localOnly: "Solo local", follow: "Seguir", visitors: "visitantes", language: "Idioma",
@@ -86,7 +86,7 @@ const D = {
     favSub: "Herramientas que marcaste, guardadas solo en este navegador.", favEmpty: "Marca una herramienta con ☆ para tenerla aquí.",
     addFav: "☆ Añadir a favoritos", isFav: "★ Favorito", runsHere: "Funciona en este dispositivo", related: "Herramientas relacionadas",
     results: "{n} resultados", oneResult: "1 resultado", noMatch: "Sin resultados", resultsFor: "para “{q}”. Pulsa Enter para abrir el primero.",
-    cat: { pdf: "PDF", image: "Imagen", data: "Datos", developer: "Desarrollo", design: "Diseño", media: "Multimedia", security: "Seguridad", social: "Redes sociales", text: "Texto", business: "Negocios", file: "Archivos", everyday: "Día a día" },
+    cat: { pdf: "PDF", image: "Imagen", data: "Datos", developer: "Desarrollo", design: "Diseño", media: "Multimedia", security: "Seguridad", social: "Redes sociales", text: "Texto", business: "Negocios", file: "Archivos", everyday: "Día a día", money: "Dinero", math: "Matemáticas y ciencia" },
   },
   ar: {
     search: "ابحث في {n} أداة…", localOnly: "محلي فقط", follow: "تابِع", visitors: "زائر", language: "اللغة",
@@ -106,7 +106,7 @@ const D = {
     favSub: "الأدوات التي ميّزتها، محفوظة في هذا المتصفح فقط.", favEmpty: "ميّز أداة بـ ☆ لتبقى هنا.",
     addFav: "☆ أضف إلى المفضلة", isFav: "★ في المفضلة", runsHere: "تعمل على هذا الجهاز", related: "أدوات ذات صلة",
     results: "{n} نتيجة", oneResult: "نتيجة واحدة", noMatch: "لا نتائج", resultsFor: "لـ “{q}”. اضغط Enter لفتح الأولى.",
-    cat: { pdf: "PDF", image: "الصور", data: "البيانات", developer: "المطورون", design: "التصميم", media: "الوسائط", security: "الأمان", social: "التواصل", text: "النصوص", business: "الأعمال", file: "الملفات", everyday: "يومية" },
+    cat: { pdf: "PDF", image: "الصور", data: "البيانات", developer: "المطورون", design: "التصميم", media: "الوسائط", security: "الأمان", social: "التواصل", text: "النصوص", business: "الأعمال", file: "الملفات", everyday: "يومية", money: "المال", math: "الرياضيات والعلوم" },
   },
   fr: {
     search: "Rechercher parmi {n} outils…", localOnly: "Local uniquement", follow: "Suivre", visitors: "visiteurs", language: "Langue",
@@ -126,7 +126,7 @@ const D = {
     favSub: "Les outils marqués d'une étoile, gardés dans ce navigateur uniquement.", favEmpty: "Marquez un outil avec ☆ pour le retrouver ici.",
     addFav: "☆ Ajouter aux favoris", isFav: "★ Favori", runsHere: "Fonctionne sur cet appareil", related: "Outils similaires",
     results: "{n} résultats", oneResult: "1 résultat", noMatch: "Aucun résultat", resultsFor: "pour « {q} ». Appuyez sur Entrée pour ouvrir le premier.",
-    cat: { pdf: "PDF", image: "Image", data: "Données", developer: "Développeur", design: "Design", media: "Médias", security: "Sécurité", social: "Réseaux sociaux", text: "Texte", business: "Business", file: "Fichiers", everyday: "Quotidien" },
+    cat: { pdf: "PDF", image: "Image", data: "Données", developer: "Développeur", design: "Design", media: "Médias", security: "Sécurité", social: "Réseaux sociaux", text: "Texte", business: "Business", file: "Fichiers", everyday: "Quotidien", money: "Argent", math: "Maths et sciences" },
   },
   bn: {
     search: "{n}টি টুল খুঁজুন…", localOnly: "শুধু লোকাল", follow: "ফলো করুন", visitors: "ভিজিটর", language: "ভাষা",
@@ -146,7 +146,7 @@ const D = {
     favSub: "আপনার স্টার দেওয়া টুল, শুধু এই ব্রাউজারে রাখা।", favEmpty: "কোনো টুলে ☆ দিন, সেটি এখানে থাকবে।",
     addFav: "☆ প্রিয়তে যোগ করুন", isFav: "★ প্রিয়", runsHere: "এই ডিভাইসে চলে", related: "সম্পর্কিত টুল",
     results: "{n}টি ফলাফল", oneResult: "১টি ফলাফল", noMatch: "কিছু পাওয়া যায়নি", resultsFor: "“{q}”-এর জন্য। প্রথমটি খুলতে Enter চাপুন।",
-    cat: { pdf: "PDF", image: "ছবি", data: "ডেটা", developer: "ডেভেলপার", design: "ডিজাইন", media: "মিডিয়া", security: "নিরাপত্তা", social: "সোশ্যাল", text: "টেক্সট", business: "ব্যবসা", file: "ফাইল", everyday: "দৈনন্দিন" },
+    cat: { pdf: "PDF", image: "ছবি", data: "ডেটা", developer: "ডেভেলপার", design: "ডিজাইন", media: "মিডিয়া", security: "নিরাপত্তা", social: "সোশ্যাল", text: "টেক্সট", business: "ব্যবসা", file: "ফাইল", everyday: "দৈনন্দিন", money: "টাকা", math: "গণিত ও বিজ্ঞান" },
   },
   ja: {
     search: "{n} 個のツールを検索…", localOnly: "ローカルのみ", follow: "フォロー", visitors: "人の訪問者", language: "言語",
@@ -166,7 +166,7 @@ const D = {
     favSub: "星を付けたツール。このブラウザにだけ保存されます。", favEmpty: "☆ を付けるとここに表示されます。",
     addFav: "☆ お気に入りに追加", isFav: "★ お気に入り", runsHere: "このデバイスで動作", related: "関連ツール",
     results: "{n} 件", oneResult: "1 件", noMatch: "見つかりません", resultsFor: "「{q}」の検索結果。Enter で最初のツールを開きます。",
-    cat: { pdf: "PDF", image: "画像", data: "データ", developer: "開発者", design: "デザイン", media: "メディア", security: "セキュリティ", social: "SNS", text: "テキスト", business: "ビジネス", file: "ファイル", everyday: "日常" },
+    cat: { pdf: "PDF", image: "画像", data: "データ", developer: "開発者", design: "デザイン", media: "メディア", security: "セキュリティ", social: "SNS", text: "テキスト", business: "ビジネス", file: "ファイル", everyday: "日常", money: "お金", math: "数学・科学" },
   },
   te: {
     search: "{n} టూల్స్‌లో వెతకండి…", localOnly: "లోకల్ మాత్రమే", follow: "ఫాలో చేయండి", visitors: "సందర్శకులు", language: "భాష",
@@ -186,7 +186,7 @@ const D = {
     favSub: "మీరు స్టార్ చేసిన టూల్స్, ఈ బ్రౌజర్‌లో మాత్రమే.", favEmpty: "ఏదైనా టూల్‌కి ☆ ఇవ్వండి, అది ఇక్కడ ఉంటుంది.",
     addFav: "☆ ఇష్టమైనవాటికి జోడించండి", isFav: "★ ఇష్టమైనది", runsHere: "ఈ డివైస్‌లో నడుస్తుంది", related: "సంబంధిత టూల్స్",
     results: "{n} ఫలితాలు", oneResult: "1 ఫలితం", noMatch: "ఏమీ దొరకలేదు", resultsFor: "“{q}” కోసం. మొదటిది తెరవడానికి Enter నొక్కండి.",
-    cat: { pdf: "PDF", image: "చిత్రాలు", data: "డేటా", developer: "డెవలపర్", design: "డిజైన్", media: "మీడియా", security: "భద్రత", social: "సోషల్", text: "టెక్స్ట్", business: "వ్యాపారం", file: "ఫైల్", everyday: "రోజువారీ" },
+    cat: { pdf: "PDF", image: "చిత్రాలు", data: "డేటా", developer: "డెవలపర్", design: "డిజైన్", media: "మీడియా", security: "భద్రత", social: "సోషల్", text: "టెక్స్ట్", business: "వ్యాపారం", file: "ఫైల్", everyday: "రోజువారీ", money: "డబ్బు", math: "గణితం & సైన్స్" },
   },
   ta: {
     search: "{n} கருவிகளில் தேடுங்கள்…", localOnly: "உள்ளூர் மட்டும்", follow: "பின்தொடர்", visitors: "பார்வையாளர்கள்", language: "மொழி",
@@ -206,7 +206,7 @@ const D = {
     favSub: "நீங்கள் நட்சத்திரமிட்ட கருவிகள், இந்த உலாவியில் மட்டும்.", favEmpty: "ஒரு கருவிக்கு ☆ இடுங்கள், அது இங்கே இருக்கும்.",
     addFav: "☆ பிடித்தவையில் சேர்", isFav: "★ பிடித்தது", runsHere: "இந்தச் சாதனத்தில் இயங்கும்", related: "தொடர்புடைய கருவிகள்",
     results: "{n} முடிவுகள்", oneResult: "1 முடிவு", noMatch: "எதுவும் கிடைக்கவில்லை", resultsFor: "“{q}”க்கு. முதலாவதைத் திறக்க Enter அழுத்தவும்.",
-    cat: { pdf: "PDF", image: "படம்", data: "தரவு", developer: "டெவலப்பர்", design: "வடிவமைப்பு", media: "மீடியா", security: "பாதுகாப்பு", social: "சமூக ஊடகம்", text: "உரை", business: "வணிகம்", file: "கோப்பு", everyday: "அன்றாடம்" },
+    cat: { pdf: "PDF", image: "படம்", data: "தரவு", developer: "டெவலப்பர்", design: "வடிவமைப்பு", media: "மீடியா", security: "பாதுகாப்பு", social: "சமூக ஊடகம்", text: "உரை", business: "வணிகம்", file: "கோப்பு", everyday: "அன்றாடம்", money: "பணம்", math: "கணிதம் & அறிவியல்" },
   },
 };
 

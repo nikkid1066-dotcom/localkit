@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs><linearGradient id="f" x1="0" y1="2" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#98d8fe"/><stop offset=".55" stop-color="#42b4f8"/><stop offset="1" stop-color="#0297f1"/></linearGradient>
+<radialGradient id="s"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<g id="g"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"/></g></defs>
+<ellipse cx="33" cy="57.5" rx="21" ry="4.2" fill="url(#s)"/>
+<g transform="translate(7.5 5) scale(2.05)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#0a659c" stroke-width="2.7"><use href="#g" transform="translate(0.96 1.80)"/><use href="#g" transform="translate(0.80 1.50)"/><use href="#g" transform="translate(0.64 1.20)"/><use href="#g" transform="translate(0.48 0.90)"/><use href="#g" transform="translate(0.32 0.60)"/><use href="#g" transform="translate(0.16 0.30)"/></g>
+<use href="#g" stroke="url(#f)" stroke-width="2.7"/>
+<use href="#g" stroke="#fff" stroke-opacity=".55" stroke-width=".7" transform="translate(-.28 -.42)"/>
+</g></svg>
